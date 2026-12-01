@@ -70,9 +70,9 @@ $flash_seo_sidebar_cats = get_categories(
 					<li class="wp-seo-sidebar-post">
 						<div class="wp-seo-sidebar-post-body">
 							<h3 class="wp-seo-sidebar-post-title">
-								<a href="<?php echo esc_url( get_permalink( $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $flash_seo_item_post->ID ) ); ?></a>
+								<a href="<?php echo esc_url( get_permalink( $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( flash_seo_get_post_title( $flash_seo_item_post->ID ) ); ?></a>
 							</h3>
-							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y', $flash_seo_item_post->ID ) ); ?></time>
+							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $flash_seo_item_post->ID ) ); ?></time>
 						</div>
 						<?php if ( has_post_thumbnail( $flash_seo_item_post->ID ) ) : ?>
 							<a class="wp-seo-sidebar-thumb" href="<?php echo esc_url( get_permalink( $flash_seo_item_post->ID ) ); ?>" tabindex="-1" aria-hidden="true">

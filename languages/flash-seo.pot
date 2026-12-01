@@ -3,6 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Flash SEO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/FlashSEO-WorpressTheme/issues\n"
+"POT-Creation-Date: 2026-12-01 05:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,15 +22,11 @@ msgstr ""
 msgid "Back to Home"
 msgstr ""
 
-#: archive.php:44
-#: index.php:59
-#: search.php:54
+#: archive.php:44 index.php:59 search.php:54
 msgid "Previous"
 msgstr ""
 
-#: archive.php:45
-#: index.php:60
-#: search.php:55
+#: archive.php:45 index.php:60 search.php:55
 msgid "Next"
 msgstr ""
 
@@ -48,12 +46,6 @@ msgstr ""
 msgid "Comments"
 msgstr ""
 
-#: comments.php:22
-msgid "%1$s Comment on “%2$s”"
-msgid_plural "%1$s Comments on “%2$s”"
-msgstr[0] ""
-msgstr[1] ""
-
 #: comments.php:44
 msgid "Older Comments"
 msgstr ""
@@ -66,17 +58,21 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
+#: comments.php:22
+msgid "%1$s Comment on “%2$s”"
+msgid_plural "%1$s Comments on “%2$s”"
+msgstr[0] ""
+msgstr[1] ""
+
 #: footer.php:57
 msgid "Footer Social Links"
 msgstr ""
 
-#: footer.php:61
-#: sidebar.php:114
+#: footer.php:61 sidebar.php:114
 msgid "Categories"
 msgstr ""
 
-#: footer.php:67
-#: sidebar.php:119
+#: footer.php:67 sidebar.php:119
 msgid "%d posts"
 msgstr ""
 
@@ -92,9 +88,7 @@ msgstr ""
 msgid "Quick Links"
 msgstr ""
 
-#: footer.php:126
-#: inc/breadcrumbs.php:23
-#: inc/setup.php:337
+#: footer.php:126 inc/breadcrumbs.php:23 inc/setup.php:353
 msgid "Home"
 msgstr ""
 
@@ -118,8 +112,7 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:42
-#: inc/setup.php:55
+#: header.php:42 inc/setup.php:55
 msgid "Primary Navigation"
 msgstr ""
 
@@ -139,30 +132,35 @@ msgstr ""
 msgid "Thank you for activating Flash SEO!"
 msgstr ""
 
-#: inc/admin-notice.php:171
-#: inc/settings.php:506
-#: inc/settings.php:708
+#: inc/admin-notice.php:163
+msgid "Flash SEO Companion is installed on this site. Activate it now for built-in Technical SEO, Schema.org JSON-LD, WooCommerce MerchantReturnPolicy, and /llms.txt — or install a compatible SEO plugin from WordPress.org below."
+msgstr ""
+
+#: inc/admin-notice.php:168
+msgid "Flash SEO is ready to customise under Appearance → Flash SEO Settings. For Technical SEO, meta descriptions, XML sitemaps, and Schema.org structured data, install any compatible SEO plugin from WordPress.org below."
+msgstr ""
+
+#: inc/admin-notice.php:178 inc/settings.php:506 inc/settings.php:708
 msgid "Activate Flash SEO Companion"
 msgstr ""
 
-#: inc/admin-notice.php:175
-msgid "Install Flash SEO Companion"
-msgstr ""
-
-#: inc/admin-notice.php:178
-#: inc/settings.php:717
-msgid "Upload Companion ZIP"
-msgstr ""
-
-#: inc/admin-notice.php:183
+#: inc/admin-notice.php:181
 msgid "Theme Settings"
 msgstr ""
 
-#: inc/admin-notice.php:187
+#: inc/admin-notice.php:185
+msgid "Open Theme Settings"
+msgstr ""
+
+#: inc/admin-notice.php:189
+msgid "Browse SEO Plugins on WordPress.org"
+msgstr ""
+
+#: inc/admin-notice.php:195
 msgid "Dismiss this notice"
 msgstr ""
 
-#: inc/admin-notice.php:192
+#: inc/admin-notice.php:200
 msgid "Or install a compatible popular SEO plugin from WordPress.org:"
 msgstr ""
 
@@ -222,8 +220,7 @@ msgstr ""
 msgid "Smoked dark obsidian translucent liquid glass with crisp specular rim."
 msgstr ""
 
-#: inc/settings.php:316
-#: inc/settings.php:317
+#: inc/settings.php:316 inc/settings.php:317
 msgid "Flash SEO Settings"
 msgstr ""
 
@@ -375,13 +372,11 @@ msgstr ""
 msgid "Show Subscribe / CTA button"
 msgstr ""
 
-#: inc/settings.php:620
-#: inc/settings.php:665
+#: inc/settings.php:620 inc/settings.php:665
 msgid "Button Label"
 msgstr ""
 
-#: inc/settings.php:626
-#: inc/setup.php:56
+#: inc/settings.php:626 inc/setup.php:56
 msgid "Social Links Menu"
 msgstr ""
 
@@ -462,26 +457,22 @@ msgid "Preload above-the-fold LCP featured image with fetchpriority=\"high\""
 msgstr ""
 
 #: inc/settings.php:694
-msgid "Companion & SEO Plugins"
+msgid "SEO Plugin Compatibility"
 msgstr ""
 
 #: inc/settings.php:697
-msgid "Following WordPress.org theme guidelines, Technical SEO (Meta Descriptions, Canonicals, Schema.org @graph, WooCommerce MerchantReturnPolicy, and /llms.txt) lives in the optional Flash SEO Companion plugin or your preferred WordPress.org SEO plugin."
+msgid "Following WordPress.org theme guidelines, Flash SEO focuses on design, typography and layout while remaining fully compatible with popular WordPress.org SEO plugins for meta tags, XML sitemaps and Schema.org structured data."
 msgstr ""
 
 #: inc/settings.php:702
 msgid "Manage Flash SEO Companion Settings"
 msgstr ""
 
-#: inc/settings.php:714
-msgid "Search Flash SEO Companion"
-msgstr ""
-
-#: inc/settings.php:724
+#: inc/settings.php:715
 msgid "Compatible WordPress.org SEO plugins:"
 msgstr ""
 
-#: inc/settings.php:754
+#: inc/settings.php:745
 msgid "Save Flash SEO Settings"
 msgstr ""
 
@@ -497,16 +488,19 @@ msgstr ""
 msgid "Optional extra widgets rendered inside the sidebar when enabled in Flash SEO Settings."
 msgstr ""
 
+#: inc/setup.php:174
+msgid "(Untitled)"
+msgstr ""
+
+#: inc/setup.php:310 sidebar.php:129
+msgid "Social Links"
+msgstr ""
+
 #: inc/setup.php:161
 msgid "%d min read"
 msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
-
-#: inc/setup.php:294
-#: sidebar.php:129
-msgid "Social Links"
-msgstr ""
 
 #: index.php:27
 msgid "%1$s — Page %2$d"
@@ -524,8 +518,7 @@ msgstr ""
 msgid "Publish your first article to populate this feed."
 msgstr ""
 
-#: page.php:46
-#: single.php:106
+#: page.php:46 single.php:106
 msgid "Page navigation"
 msgstr ""
 
@@ -585,12 +578,6 @@ msgstr ""
 msgid "No comments"
 msgstr ""
 
-#: single.php:76
-msgid "%d comment"
-msgid_plural "%d comments"
-msgstr[0] ""
-msgstr[1] ""
-
 #: single.php:115
 msgid "Tags:"
 msgstr ""
@@ -607,6 +594,12 @@ msgstr ""
 msgid "Post navigation"
 msgstr ""
 
+#: single.php:76
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
 #: template-parts/breadcrumbs.php:21
 msgid "Breadcrumb"
 msgstr ""
@@ -615,6 +608,6 @@ msgstr ""
 msgid "More Stories"
 msgstr ""
 
-#: template-parts/post-card.php:37
+#: template-parts/post-card.php:38
 msgid "Featured"
 msgstr ""

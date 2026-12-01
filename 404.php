@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="wp-seo-main" class="wp-seo-main" role="main">
+<main id="wp-seo-main" class="wp-seo-main" role="main" tabindex="-1">
 	<div class="wp-seo-container wp-seo-404-wrap">
 		<section class="wp-seo-404 wp-seo-glass" aria-labelledby="wp-seo-404-title">
 			<p class="wp-seo-404-code" aria-hidden="true">404</p>

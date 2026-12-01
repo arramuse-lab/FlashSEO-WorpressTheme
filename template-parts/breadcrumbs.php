@@ -20,12 +20,12 @@ $flash_seo_last_index = count( $flash_seo_crumbs ) - 1;
 ?>
 <nav class="wp-seo-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'flash-seo' ); ?>">
 	<ol class="wp-seo-breadcrumbs-list">
-		<?php foreach ( $flash_seo_crumbs as $index => $crumb ) : ?>
+		<?php foreach ( $flash_seo_crumbs as $flash_seo_index => $flash_seo_crumb ) : ?>
 			<li class="wp-seo-breadcrumbs-item">
-				<?php if ( $index === $flash_seo_last_index || empty( $crumb['item'] ) ) : ?>
-					<span aria-current="page"><?php echo esc_html( $crumb['name'] ); ?></span>
+				<?php if ( $flash_seo_index === $flash_seo_last_index || empty( $flash_seo_crumb['item'] ) ) : ?>
+					<span aria-current="page"><?php echo esc_html( $flash_seo_crumb['name'] ); ?></span>
 				<?php else : ?>
-					<a href="<?php echo esc_url( $crumb['item'] ); ?>"><?php echo esc_html( $crumb['name'] ); ?></a>
+					<a href="<?php echo esc_url( $flash_seo_crumb['item'] ); ?>"><?php echo esc_html( $flash_seo_crumb['name'] ); ?></a>
 					<span class="wp-seo-breadcrumbs-sep" aria-hidden="true">/</span>
 				<?php endif; ?>
 			</li>

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="wp-seo-main" class="wp-seo-main" role="main">
+<main id="wp-seo-main" class="wp-seo-main" role="main" tabindex="-1">
 	<div class="wp-seo-container wp-seo-layout">
 		<div class="wp-seo-content">
 			<?php if ( is_home() && ( is_paged() || ! is_front_page() ) ) : ?>

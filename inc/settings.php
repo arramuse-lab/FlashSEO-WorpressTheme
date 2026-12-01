@@ -520,7 +520,7 @@ function flash_seo_render_settings_page() {
 
 				<div class="wp-seo-preset-grid" role="radiogroup" aria-label="<?php esc_attr_e( 'Design Preset', 'flash-seo' ); ?>">
 					<?php foreach ( $presets as $slug => $preset ) : ?>
-						<label class="wp-seo-preset-tile <?php echo ( $opts['design_preset'] === $slug ) ? 'is-selected' : ''; ?>">
+						<label class="wp-seo-preset-tile <?php echo esc_attr( ( $opts['design_preset'] === $slug ) ? 'is-selected' : '' ); ?>">
 							<input type="radio" name="flash_seo_options[design_preset]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( $opts['design_preset'], $slug ); ?> class="wp-seo-preset-radio" />
 							<span class="wp-seo-preset-swatch wp-seo-preset-swatch--<?php echo esc_attr( $slug ); ?>" aria-hidden="true"></span>
 							<strong><?php echo esc_html( $preset['label'] ); ?></strong>
@@ -691,10 +691,10 @@ function flash_seo_render_settings_page() {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Companion & SEO Plugins', 'flash-seo' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'SEO Plugin Compatibility', 'flash-seo' ); ?></th>
 						<td>
 							<p class="description">
-								<?php esc_html_e( 'Following WordPress.org theme guidelines, Technical SEO (Meta Descriptions, Canonicals, Schema.org @graph, WooCommerce MerchantReturnPolicy, and /llms.txt) lives in the optional Flash SEO Companion plugin or your preferred WordPress.org SEO plugin.', 'flash-seo' ); ?>
+								<?php esc_html_e( 'Following WordPress.org theme guidelines, Flash SEO focuses on design, typography and layout while remaining fully compatible with popular WordPress.org SEO plugins for meta tags, XML sitemaps and Schema.org structured data.', 'flash-seo' ); ?>
 							</p>
 							<?php if ( ! empty( $status['companion_active'] ) ) : ?>
 								<p>
@@ -706,15 +706,6 @@ function flash_seo_render_settings_page() {
 								<p>
 									<a class="button button-primary" href="<?php echo esc_url( flash_seo_get_companion_activate_url( $status['companion_file'] ) ); ?>">
 										<?php esc_html_e( 'Activate Flash SEO Companion', 'flash-seo' ); ?>
-									</a>
-								</p>
-							<?php elseif ( current_user_can( 'install_plugins' ) ) : ?>
-								<p>
-									<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=flash-seo-companion&tab=search&type=term' ) ); ?>">
-										<?php esc_html_e( 'Search Flash SEO Companion', 'flash-seo' ); ?>
-									</a>
-									<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=upload' ) ); ?>">
-										<?php esc_html_e( 'Upload Companion ZIP', 'flash-seo' ); ?>
 									</a>
 								</p>
 							<?php endif; ?>

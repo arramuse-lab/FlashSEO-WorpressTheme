@@ -87,6 +87,10 @@ h6 {
 	outline-offset: 2px;
 }
 
+#wp-seo-main:focus {
+	outline: none;
+}
+
 /* Accessibility helpers */
 .wp-seo-sr-only,
 .screen-reader-text {
@@ -116,6 +120,8 @@ h6 {
 .wp-seo-skip-link:focus {
 	top: 12px;
 	color: #ffffff;
+	outline: 2px solid var(--wp-seo-heading, #0f172a);
+	outline-offset: 2px;
 }
 
 /* Container & Glass Primitives */
@@ -325,6 +331,7 @@ body.wp-seo-borderless.wp-seo-preset-midnight-glass .wp-seo-comments .comment-fo
 }
 
 .wp-seo-nav-list > li > a:hover::after,
+.wp-seo-nav-list > li > a:focus::after,
 .wp-seo-nav-list > li.current-menu-item > a::after {
 	transform: scaleX(1);
 }
@@ -350,6 +357,16 @@ body.wp-seo-borderless.wp-seo-preset-midnight-glass .wp-seo-comments .comment-fo
 	z-index: 80;
 }
 
+.wp-seo-nav-list .sub-menu li {
+	position: relative;
+}
+
+.wp-seo-nav-list .sub-menu .sub-menu {
+	top: -0.5rem;
+	left: 100%;
+	margin-left: 0.25rem;
+}
+
 .wp-seo-nav-list li:hover > .sub-menu,
 .wp-seo-nav-list li:focus-within > .sub-menu {
 	opacity: 1;
@@ -363,7 +380,8 @@ body.wp-seo-borderless.wp-seo-preset-midnight-glass .wp-seo-comments .comment-fo
 	border-radius: 6px;
 }
 
-.wp-seo-nav-list .sub-menu a:hover {
+.wp-seo-nav-list .sub-menu a:hover,
+.wp-seo-nav-list .sub-menu a:focus {
 	background: var(--wp-seo-bg-pill);
 }
 
@@ -1069,8 +1087,11 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 }
 
 .wp-seo-entry-content {
+	display: flow-root;
 	font-size: 1.03rem;
 	line-height: 1.78;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
 }
 
 .wp-seo-entry-content > * + * {
@@ -1080,6 +1101,59 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 .wp-seo-entry-content a {
 	text-decoration: underline;
 	text-underline-offset: 3px;
+}
+
+.wp-seo-entry-content table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1.5rem 0;
+	font-size: 0.94rem;
+}
+
+.wp-seo-entry-content th,
+.wp-seo-entry-content td {
+	padding: 0.65rem 0.85rem;
+	border: 1px solid var(--wp-seo-border-subtle);
+	text-align: left;
+	vertical-align: top;
+}
+
+.wp-seo-entry-content th {
+	background: var(--wp-seo-bg-pill);
+	color: var(--wp-seo-heading, #0f172a);
+	font-weight: 700;
+}
+
+.wp-seo-entry-content dl {
+	margin: 1.25rem 0;
+}
+
+.wp-seo-entry-content dt {
+	font-weight: 700;
+	color: var(--wp-seo-heading, #0f172a);
+	margin-top: 0.75rem;
+}
+
+.wp-seo-entry-content dd {
+	margin: 0.25rem 0 0 1.25rem;
+}
+
+.wp-seo-entry-content kbd {
+	padding: 0.12rem 0.4rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	border: 1px solid var(--wp-seo-border-subtle);
+	border-radius: 4px;
+	background: var(--wp-seo-bg-pill);
+}
+
+.wp-seo-entry-content abbr[title] {
+	text-decoration: underline dotted;
+	cursor: help;
+}
+
+.wp-seo-entry-content address {
+	font-style: italic;
 }
 
 .wp-seo-entry-content blockquote {
@@ -1496,8 +1570,12 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 		gap: 0.75rem;
 	}
 
-	.wp-seo-nav-list .sub-menu {
+	.wp-seo-nav-list .sub-menu,
+	.wp-seo-nav-list .sub-menu .sub-menu {
 		position: static;
+		top: auto;
+		left: auto;
+		margin-left: 0;
 		min-width: 0;
 		opacity: 1;
 		visibility: visible;
@@ -1530,7 +1608,39 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	}
 }
 
-/* WordPress Core Classic Theme Required Styles */
+/* WordPress Core Classic Theme & Theme Unit Test Styles */
+.wp-seo-breadcrumbs-item,
+.wp-seo-sidebar-post-body,
+.wp-seo-mini-body,
+.wp-seo-card-body,
+.wp-seo-post-nav .nav-previous,
+.wp-seo-post-nav .nav-next {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.wp-seo-article-title,
+.wp-seo-archive-title,
+.wp-seo-card-title,
+.wp-seo-card-excerpt,
+.wp-seo-sidebar-post-title,
+.wp-seo-mini-title,
+.wp-seo-breadcrumbs-item,
+.wp-seo-nav-title,
+.wp-seo-comment-list {
+	overflow-wrap: anywhere;
+	word-wrap: break-word;
+}
+
+.wp-seo-date-link {
+	color: inherit;
+}
+
+.wp-seo-date-link:hover,
+.wp-seo-date-link:focus {
+	color: var(--wp-seo-accent, #007aff);
+}
+
 .sticky {
 	position: relative;
 	box-shadow: inset 3px 0 0 var(--wp-seo-accent, #007aff), var(--wp-seo-highlight), var(--wp-seo-shadow);
@@ -1590,4 +1700,3 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	color: var(--wp-seo-muted, #475569);
 	text-align: center;
 }
-

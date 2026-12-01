@@ -162,6 +162,22 @@ function flash_seo_reading_time( $post = null ) {
 }
 
 /**
+ * Returns a post's title or a translatable fallback for untitled posts
+ * so links remain accessible and clickable (WordPress.org Theme Unit Test).
+ *
+ * @param int|WP_Post|null $post Optional post object or ID.
+ * @return string
+ */
+function flash_seo_get_post_title( $post = 0 ) {
+	$title = get_the_title( $post );
+	if ( '' === trim( wp_strip_all_tags( (string) $title ) ) ) {
+		return __( '(Untitled)', 'flash-seo' );
+	}
+
+	return $title;
+}
+
+/**
  * Returns the allowed SVG tag map for wp_kses() escaping of inline icons.
  *
  * @return array<string,array<string,bool>>

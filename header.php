@@ -46,7 +46,7 @@ $flash_seo_svg_allowed = flash_seo_allowed_svg_tags();
 					'theme_location' => 'primary',
 					'container'      => false,
 					'menu_class'     => 'wp-seo-nav-list',
-					'depth'          => 2,
+					'depth'          => 3,
 					'fallback_cb'    => 'flash_seo_fallback_nav',
 				)
 			);

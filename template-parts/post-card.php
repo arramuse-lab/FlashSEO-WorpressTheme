@@ -12,10 +12,11 @@ $flash_seo_is_lcp     = ! empty( $args['is_lcp'] );
 $flash_seo_has_thumb  = has_post_thumbnail();
 $flash_seo_categories = get_the_category();
 $flash_seo_author_id  = (int) get_the_author_meta( 'ID' );
+$flash_seo_post_title = flash_seo_get_post_title();
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'wp-seo-card wp-seo-glass' . ( $flash_seo_has_thumb ? '' : ' wp-seo-card-no-media' ) ); ?>>
 	<?php if ( $flash_seo_has_thumb ) : ?>
-		<a class="wp-seo-card-media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+		<a class="wp-seo-card-media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( $flash_seo_post_title ); ?>">
 			<?php
 			$flash_seo_img_attrs = array(
 				'class'    => 'wp-seo-card-img',
@@ -45,7 +46,7 @@ $flash_seo_author_id  = (int) get_the_author_meta( 'ID' );
 		<?php endif; ?>
 
 		<h2 class="wp-seo-card-title">
-			<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+			<a href="<?php the_permalink(); ?>"><?php echo esc_html( $flash_seo_post_title ); ?></a>
 		</h2>
 
 		<p class="wp-seo-card-excerpt">
@@ -76,7 +77,7 @@ $flash_seo_author_id  = (int) get_the_author_meta( 'ID' );
 					<span><?php echo esc_html( $flash_seo_author_name ); ?></span>
 				</a>
 			<?php endif; ?>
-			<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
+			<a class="wp-seo-date-link" href="<?php the_permalink(); ?>"><time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( '' ) ); ?></time></a>
 			<span class="wp-seo-read-time"><?php echo esc_html( flash_seo_reading_time() ); ?></span>
 		</div>
 	</div>

@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="wp-seo-main" class="wp-seo-main" role="main">
+<main id="wp-seo-main" class="wp-seo-main" role="main" tabindex="-1">
 	<div class="wp-seo-container wp-seo-layout">
 		<div class="wp-seo-content">
 			<?php
@@ -26,15 +26,15 @@ get_header();
 
 						<?php if ( ! empty( $flash_seo_categories ) && ! is_wp_error( $flash_seo_categories ) ) : ?>
 							<div class="wp-seo-pills">
-								<?php foreach ( $flash_seo_categories as $cat ) : ?>
-									<a class="wp-seo-pill" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
-										<?php echo esc_html( $cat->name ); ?>
+								<?php foreach ( $flash_seo_categories as $flash_seo_cat ) : ?>
+									<a class="wp-seo-pill" href="<?php echo esc_url( get_category_link( $flash_seo_cat->term_id ) ); ?>">
+										<?php echo esc_html( $flash_seo_cat->name ); ?>
 									</a>
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
 
-						<h1 class="wp-seo-article-title"><?php the_title(); ?></h1>
+						<h1 class="wp-seo-article-title"><?php echo esc_html( flash_seo_get_post_title() ); ?></h1>
 
 						<div class="wp-seo-meta wp-seo-article-meta">
 							<div class="wp-seo-meta-group">
@@ -57,11 +57,11 @@ get_header();
 										?>
 										<span class="wp-seo-author-stack">
 											<strong><?php echo esc_html( $flash_seo_author_name ); ?></strong>
-											<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
+											<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( '' ) ); ?></time>
 										</span>
 									</a>
 								<?php else : ?>
-									<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
+									<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( '' ) ); ?></time>
 								<?php endif; ?>
 							</div>
 							<div class="wp-seo-meta-group">
@@ -114,8 +114,8 @@ get_header();
 						<footer class="wp-seo-article-tags">
 							<span class="wp-seo-tags-label"><?php esc_html_e( 'Tags:', 'flash-seo' ); ?></span>
 							<div class="wp-seo-pills">
-								<?php foreach ( $flash_seo_tags as $tag ) : ?>
-									<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>"><?php echo esc_html( $tag->name ); ?></a>
+								<?php foreach ( $flash_seo_tags as $flash_seo_tag ) : ?>
+									<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $flash_seo_tag->term_id ) ); ?>"><?php echo esc_html( $flash_seo_tag->name ); ?></a>
 								<?php endforeach; ?>
 							</div>
 						</footer>

@@ -95,8 +95,8 @@ $flash_seo_footer_tags = get_tags(
 								</a>
 							<?php endif; ?>
 							<div class="wp-seo-mini-body">
-								<h3 class="wp-seo-mini-title"><a href="<?php echo esc_url( get_permalink( $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $flash_seo_recent_post->ID ) ); ?></a></h3>
-								<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $flash_seo_recent_post->ID ) ); ?></time>
+								<h3 class="wp-seo-mini-title"><a href="<?php echo esc_url( get_permalink( $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( flash_seo_get_post_title( $flash_seo_recent_post->ID ) ); ?></a></h3>
+								<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $flash_seo_recent_post->ID ) ); ?></time>
 							</div>
 						</li>
 					<?php endforeach; ?>
@@ -125,7 +125,7 @@ $flash_seo_footer_tags = get_tags(
 				<ul class="wp-seo-cat-list">
 					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'flash-seo' ); ?></a></li>
 					<?php foreach ( $flash_seo_footer_pages as $flash_seo_footer_page ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $flash_seo_footer_page->ID ) ); ?>"><?php echo esc_html( $flash_seo_footer_page->post_title ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_permalink( $flash_seo_footer_page->ID ) ); ?>"><?php echo esc_html( flash_seo_get_post_title( $flash_seo_footer_page->ID ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
@@ -167,7 +167,7 @@ $flash_seo_footer_tags = get_tags(
 					printf(
 						/* translators: %s: WordPress link. */
 						esc_html__( 'Powered by %s', 'flash-seo' ),
-						'<a href="' . esc_url( __( 'https://wordpress.org', 'flash-seo' ) ) . '" rel="nofollow">WordPress</a>'
+						'<a href="' . esc_url( __( 'https://wordpress.org', 'flash-seo' ) ) . '">WordPress</a>'
 					);
 					?>
 				</p>

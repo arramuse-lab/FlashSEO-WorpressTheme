@@ -159,10 +159,17 @@ function flash_seo_render_welcome_admin_notice() {
 		<p>
 			<strong><?php esc_html_e( 'Thank you for activating Flash SEO!', 'flash-seo' ); ?></strong>
 			<?php
-			esc_html_e(
-				'To enable built-in Technical SEO, Schema.org @graph JSON-LD, WooCommerce MerchantReturnPolicy, and /llms.txt Agentic Browsing, activate the optional Flash SEO Companion plugin — or install any compatible SEO plugin from WordPress.org below.',
-				'flash-seo'
-			);
+			if ( $status['companion_installed'] ) {
+				esc_html_e(
+					'Flash SEO Companion is installed on this site. Activate it now for built-in Technical SEO, Schema.org JSON-LD, WooCommerce MerchantReturnPolicy, and /llms.txt — or install a compatible SEO plugin from WordPress.org below.',
+					'flash-seo'
+				);
+			} else {
+				esc_html_e(
+					'Flash SEO is ready to customise under Appearance → Flash SEO Settings. For Technical SEO, meta descriptions, XML sitemaps, and Schema.org structured data, install any compatible SEO plugin from WordPress.org below.',
+					'flash-seo'
+				);
+			}
 			?>
 		</p>
 		<p>
@@ -170,18 +177,19 @@ function flash_seo_render_welcome_admin_notice() {
 				<a class="button button-primary" href="<?php echo esc_url( flash_seo_get_companion_activate_url( $status['companion_file'] ) ); ?>">
 					<?php esc_html_e( 'Activate Flash SEO Companion', 'flash-seo' ); ?>
 				</a>
-			<?php elseif ( current_user_can( 'install_plugins' ) ) : ?>
-				<a class="button button-primary" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=flash-seo-companion&tab=search&type=term' ) ); ?>">
-					<?php esc_html_e( 'Install Flash SEO Companion', 'flash-seo' ); ?>
+				<a class="button button-secondary" href="<?php echo esc_url( $settings_url ); ?>">
+					<?php esc_html_e( 'Theme Settings', 'flash-seo' ); ?>
 				</a>
-				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=upload' ) ); ?>">
-					<?php esc_html_e( 'Upload Companion ZIP', 'flash-seo' ); ?>
+			<?php else : ?>
+				<a class="button button-primary" href="<?php echo esc_url( $settings_url ); ?>">
+					<?php esc_html_e( 'Open Theme Settings', 'flash-seo' ); ?>
 				</a>
+				<?php if ( current_user_can( 'install_plugins' ) ) : ?>
+					<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=seo&tab=search&type=term' ) ); ?>">
+						<?php esc_html_e( 'Browse SEO Plugins on WordPress.org', 'flash-seo' ); ?>
+					</a>
+				<?php endif; ?>
 			<?php endif; ?>
-
-			<a class="button button-secondary" href="<?php echo esc_url( $settings_url ); ?>">
-				<?php esc_html_e( 'Theme Settings', 'flash-seo' ); ?>
-			</a>
 
 			<a class="button-link" style="margin-left: 10px;" href="<?php echo esc_url( $dismiss_url ); ?>">
 				<?php esc_html_e( 'Dismiss this notice', 'flash-seo' ); ?>

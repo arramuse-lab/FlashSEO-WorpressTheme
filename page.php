@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="wp-seo-main" class="wp-seo-main" role="main">
+<main id="wp-seo-main" class="wp-seo-main" role="main" tabindex="-1">
 	<div class="wp-seo-container wp-seo-page-wrap">
 		<?php
 		while ( have_posts() ) :
@@ -19,7 +19,7 @@ get_header();
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'wp-seo-article wp-seo-glass-strong' ); ?>>
 				<header class="wp-seo-article-header">
 					<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
-					<h1 class="wp-seo-article-title"><?php the_title(); ?></h1>
+					<h1 class="wp-seo-article-title"><?php echo esc_html( flash_seo_get_post_title() ); ?></h1>
 				</header>
 
 				<?php if ( has_post_thumbnail() ) : ?>

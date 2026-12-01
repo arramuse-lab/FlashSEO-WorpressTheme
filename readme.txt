@@ -27,7 +27,7 @@ Key features:
   * Self-hosted variable WOFF2 fonts (Manrope & Inter) with head preload and zero external font requests.
   * Above-the-fold featured image preload with fetchpriority="high" and loading="eager", plus explicit dimensions for visual stability.
   * Lightweight deferred vanilla JavaScript navigation (zero jQuery on the front end).
-* SEO Plugin Friendly: Clean single H1 hierarchy, semantic landmarks, breadcrumbs, and seamless compatibility with the optional Flash SEO Companion plugin as well as popular WordPress.org SEO plugins.
+* SEO Plugin Friendly: Clean single H1 hierarchy, semantic landmarks, accessible breadcrumbs, and seamless compatibility with popular WordPress.org SEO plugins.
 
 == Installation ==
 
@@ -38,9 +38,9 @@ Key features:
 
 == Frequently Asked Questions ==
 
-= How do I enable Technical SEO, Schema.org JSON-LD, or /llms.txt? =
+= How do I enable Meta Descriptions, XML Sitemaps, or Schema.org JSON-LD? =
 
-In line with WordPress.org theme guidelines, Flash SEO keeps design strictly separated from plugin functionality. After activation you may install the optional Flash SEO Companion plugin or any popular WordPress.org SEO plugin.
+In line with WordPress.org theme guidelines, Flash SEO keeps presentation strictly separated from plugin functionality. After activation you can install any compatible SEO plugin from the official WordPress.org Plugin Directory (such as Yoast SEO, Rank Math SEO, All in One SEO, SEOPress, or The SEO Framework).
 
 = How do I switch between Liquid Glass, Default White, Flat Box, and Midnight Glass? =
 
@@ -49,6 +49,10 @@ Go to Appearance -> Flash SEO Settings, select any of the four preset tiles, adj
 = How do I add social media icons? =
 
 Go to Appearance -> Menus, create a menu with Custom Links to your social profiles, and assign it to the "Social Links Menu" display location.
+
+== Privacy ==
+
+Flash SEO does not collect, track, or transmit any personal user data, does not include telemetry or analytics scripts, and bundles all fonts (Manrope and Inter WOFF2) and icons locally with zero external third-party requests.
 
 == Changelog ==
 

@@ -53,7 +53,7 @@ function flash_seo_get_breadcrumb_items() {
 		}
 
 		$items[] = array(
-			'name' => wp_strip_all_tags( get_the_title( $post_id ) ),
+			'name' => wp_strip_all_tags( flash_seo_get_post_title( $post_id ) ),
 			'item' => get_permalink( $post_id ),
 		);
 	} elseif ( is_page() ) {
@@ -61,12 +61,12 @@ function flash_seo_get_breadcrumb_items() {
 		$ancestors = array_reverse( get_post_ancestors( $page_id ) );
 		foreach ( $ancestors as $ancestor_id ) {
 			$items[] = array(
-				'name' => wp_strip_all_tags( get_the_title( $ancestor_id ) ),
+				'name' => wp_strip_all_tags( flash_seo_get_post_title( $ancestor_id ) ),
 				'item' => get_permalink( $ancestor_id ),
 			);
 		}
 		$items[] = array(
-			'name' => wp_strip_all_tags( get_the_title( $page_id ) ),
+			'name' => wp_strip_all_tags( flash_seo_get_post_title( $page_id ) ),
 			'item' => get_permalink( $page_id ),
 		);
 	} elseif ( is_singular() ) {
@@ -83,7 +83,7 @@ function flash_seo_get_breadcrumb_items() {
 			}
 		}
 		$items[] = array(
-			'name' => wp_strip_all_tags( get_the_title( $post_id ) ),
+			'name' => wp_strip_all_tags( flash_seo_get_post_title( $post_id ) ),
 			'item' => get_permalink( $post_id ),
 		);
 	} elseif ( is_category() || is_tag() || is_tax() ) {

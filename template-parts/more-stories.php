@@ -30,20 +30,21 @@ if ( empty( $flash_seo_stories ) ) {
 		<h2 id="wp-seo-more-stories-heading" class="wp-seo-section-title"><?php esc_html_e( 'More Stories', 'flash-seo' ); ?></h2>
 		<div class="wp-seo-story-grid">
 			<?php
-			foreach ( $flash_seo_stories as $story ) :
-				$story_author_id = (int) $story->post_author;
+			foreach ( $flash_seo_stories as $flash_seo_story ) :
+				$flash_seo_story_author_id = (int) $flash_seo_story->post_author;
+				$flash_seo_story_title     = flash_seo_get_post_title( $flash_seo_story->ID );
 				?>
 				<article class="wp-seo-story-card">
-					<?php if ( has_post_thumbnail( $story->ID ) ) : ?>
+					<?php if ( has_post_thumbnail( $flash_seo_story->ID ) ) : ?>
 						<?php
 						echo get_the_post_thumbnail(
-							$story->ID,
+							$flash_seo_story->ID,
 							'flash-seo-story',
 							array(
 								'class'    => 'wp-seo-story-bg',
 								'loading'  => 'lazy',
 								'decoding' => 'async',
-								'alt'      => esc_attr( get_the_title( $story->ID ) ),
+								'alt'      => esc_attr( $flash_seo_story_title ),
 							)
 						);
 						?>
@@ -51,17 +52,17 @@ if ( empty( $flash_seo_stories ) ) {
 					<div class="wp-seo-story-scrim" aria-hidden="true"></div>
 					<div class="wp-seo-story-panel">
 						<h3 class="wp-seo-story-title">
-							<a href="<?php echo esc_url( get_permalink( $story->ID ) ); ?>"><?php echo esc_html( get_the_title( $story->ID ) ); ?></a>
+							<a href="<?php echo esc_url( get_permalink( $flash_seo_story->ID ) ); ?>"><?php echo esc_html( $flash_seo_story_title ); ?></a>
 						</h3>
 						<div class="wp-seo-meta">
 							<?php
-							$story_author_name = $story_author_id > 0 ? get_the_author_meta( 'display_name', $story_author_id ) : '';
-							if ( $story_author_id > 0 && '' !== $story_author_name ) :
+							$flash_seo_story_author_name = $flash_seo_story_author_id > 0 ? get_the_author_meta( 'display_name', $flash_seo_story_author_id ) : '';
+							if ( $flash_seo_story_author_id > 0 && '' !== $flash_seo_story_author_name ) :
 								?>
-								<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $story_author_id ) ); ?>">
+								<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flash_seo_story_author_id ) ); ?>">
 									<?php
 									echo get_avatar(
-										$story_author_id,
+										$flash_seo_story_author_id,
 										26,
 										'',
 										'',
@@ -71,10 +72,10 @@ if ( empty( $flash_seo_stories ) ) {
 										)
 									);
 									?>
-									<span><?php echo esc_html( $story_author_name ); ?></span>
+									<span><?php echo esc_html( $flash_seo_story_author_name ); ?></span>
 								</a>
 							<?php endif; ?>
-							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $story->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $story->ID ) ); ?></time>
+							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_story->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $flash_seo_story->ID ) ); ?></time>
 						</div>
 					</div>
 				</article>

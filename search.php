@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="wp-seo-main" class="wp-seo-main" role="main">
+<main id="wp-seo-main" class="wp-seo-main" role="main" tabindex="-1">
 	<div class="wp-seo-container">
 		<header class="wp-seo-archive-header wp-seo-glass">
 			<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
