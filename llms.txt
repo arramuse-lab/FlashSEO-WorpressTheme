@@ -1,0 +1,23 @@
+# Flash SEO — WordPress Theme Live Preview
+
+> Ultra-fast, high-PageSpeed WordPress editorial theme with 100% clean `wp-seo-*` semantic markup, crystal-clear iOS Liquid Glass design on a seamless background, WP Dashboard customisation, Core Web Vitals (0.000 CLS), Lighthouse Agentic Browsing readiness, and built-in Technical SEO + Schema.org @graph JSON-LD.
+
+- Live Preview: https://arramuse-lab.github.io/FlashSEO-WorpressTheme/
+- GitHub Repository: https://github.com/arramuse-lab/FlashSEO-WorpressTheme
+- Download Theme (.zip): https://github.com/arramuse-lab/FlashSEO-WorpressTheme/archive/refs/heads/main.zip
+- Author: Komara (https://github.com/arramuse-lab)
+- License: GNU General Public License v2 or later
+
+## Key Capabilities
+
+- Design Presets: Liquid Glass (iOS Clear), Default (White), Flat Box, Midnight Glass
+- Layout Controls: Right Sidebar, Left Sidebar, No Sidebar (Full Width), With Border / Non-Border (Borderless)
+- Core Web Vitals: Self-hosted variable WOFF2 fonts (Manrope & Inter), LCP preload with fetchpriority="high", 0.000 CLS, ~1.6 KB deferred vanilla JS
+- Technical SEO: Meta descriptions, non-singular canonicals, wp_robots (noindex/follow on search & 404), Open Graph, Twitter Cards, Schema.org @graph, WooCommerce MerchantReturnPolicy (auto-yields to Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework)
+
+## Demo Articles
+
+- [Preparing WordPress Publications for Agentic Browsing and /llms.txt](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/#post-agentic)
+- [Connected Schema.org @graph Architecture for Editorial Sites](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/#post-schema)
+- [Achieving Zero Cumulative Layout Shift on Image-Rich Blogs](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/#post-cwv)
+- [Designing Calm Digital Workspaces That Help Readers Focus](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/#post-workspaces)
