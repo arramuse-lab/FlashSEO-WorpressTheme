@@ -79,3 +79,14 @@ $flash_seo_svg_allowed = flash_seo_allowed_svg_tags();
 		</div>
 	</div>
 </header>
+<?php if ( has_header_image() ) : ?>
+	<div class="wp-seo-container wp-seo-header-banner">
+		<?php
+		the_header_image_tag(
+			array(
+				'class' => 'wp-seo-header-banner-img',
+			)
+		);
+		?>
+	</div>
+<?php endif; ?>

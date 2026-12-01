@@ -19,6 +19,7 @@ function flash_seo_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'align-wide' );
+	add_theme_support( 'wp-block-styles' );
 	add_theme_support(
 		'html5',
 		array(
@@ -39,6 +40,22 @@ function flash_seo_setup() {
 			'width'       => 240,
 			'flex-height' => true,
 			'flex-width'  => true,
+		)
+	);
+	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1440,
+			'height'      => 320,
+			'flex-width'  => true,
+			'flex-height' => true,
+			'header-text' => false,
+		)
+	);
+	add_theme_support(
+		'custom-background',
+		array(
+			'default-color' => 'edf0f5',
 		)
 	);
 	add_theme_support( 'woocommerce' );

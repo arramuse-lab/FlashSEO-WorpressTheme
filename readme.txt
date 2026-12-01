@@ -3,7 +3,7 @@ Contributors: Komara
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ Key features:
   * Full Colour Pickers for Canvas, Glass/Card Tint, Accent, Accent Hover, Heading, Body, and Muted text (WCAG AA contrast defaults).
   * Customisable Header controls, Sidebar Author card (with WordPress Media Uploader), Newsletter CTA card, More Stories 4-column showcase, and Footer text.
 * Native WordPress Social Links Menu: Assign your links to Appearance -> Menus -> Social Links Menu for auto-detected inline SVG social icons.
+* Block Editor Ready: Includes Liquid Glass custom block styles, ready-to-use editorial block patterns, editor stylesheet parity, and optional Custom Header & Custom Background support.
 * Fast Loading & Core Web Vitals Focus:
   * Self-hosted variable WOFF2 fonts (Manrope & Inter) with head preload and zero external font requests.
   * Above-the-fold featured image preload with fetchpriority="high" and loading="eager", plus explicit dimensions for visual stability.
@@ -55,6 +56,10 @@ Go to Appearance -> Menus, create a menu with Custom Links to your social profil
 Flash SEO does not collect, track, or transmit any personal user data, does not include telemetry or analytics scripts, and bundles all fonts (Manrope and Inter WOFF2) and icons locally with zero external third-party requests.
 
 == Changelog ==
+
+= 1.0.2 =
+* Added custom Liquid Glass block styles (`register_block_style`) and editorial block patterns (`register_block_pattern`).
+* Added `wp-block-styles`, optional `custom-header`, and `custom-background` theme supports for full WordPress.org Theme Check zero-recommendation compliance.
 
 = 1.0.1 =
 * Improved keyboard focus management for mobile navigation, skip link, and admin preset tiles.

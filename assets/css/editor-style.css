@@ -35,3 +35,18 @@ pre,
 code {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
+
+.is-style-flash-seo-liquid-glass {
+	padding: 1.5rem 1.75rem;
+	background: rgba(255, 255, 255, 0.72);
+	border-radius: 5px;
+	box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.is-style-flash-seo-glass-quote {
+	padding: 1.25rem 1.5rem;
+	border-left: 4px solid #007aff;
+	background: rgba(255, 255, 255, 0.72);
+	border-radius: 0 5px 5px 0;
+}
+
