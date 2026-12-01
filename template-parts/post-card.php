@@ -8,34 +8,39 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flashseo_is_lcp     = ! empty( $args['is_lcp'] );
-$flashseo_has_thumb  = has_post_thumbnail();
-$flashseo_categories = get_the_category();
-$flashseo_author_id  = (int) get_the_author_meta( 'ID' );
+$flash_seo_is_lcp     = ! empty( $args['is_lcp'] );
+$flash_seo_has_thumb  = has_post_thumbnail();
+$flash_seo_categories = get_the_category();
+$flash_seo_author_id  = (int) get_the_author_meta( 'ID' );
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'wp-seo-card wp-seo-glass' . ( $flashseo_has_thumb ? '' : ' wp-seo-card-no-media' ) ); ?>>
-	<?php if ( $flashseo_has_thumb ) : ?>
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'wp-seo-card wp-seo-glass' . ( $flash_seo_has_thumb ? '' : ' wp-seo-card-no-media' ) ); ?>>
+	<?php if ( $flash_seo_has_thumb ) : ?>
 		<a class="wp-seo-card-media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 			<?php
-			$flashseo_img_attrs = array(
+			$flash_seo_img_attrs = array(
 				'class'    => 'wp-seo-card-img',
-				'loading'  => $flashseo_is_lcp ? 'eager' : 'lazy',
-				'decoding' => $flashseo_is_lcp ? 'sync' : 'async',
+				'loading'  => $flash_seo_is_lcp ? 'eager' : 'lazy',
+				'decoding' => $flash_seo_is_lcp ? 'sync' : 'async',
 			);
-			if ( $flashseo_is_lcp ) {
-				$flashseo_img_attrs['fetchpriority'] = 'high';
+			if ( $flash_seo_is_lcp ) {
+				$flash_seo_img_attrs['fetchpriority'] = 'high';
 			}
-			the_post_thumbnail( 'flashseo-card', $flashseo_img_attrs );
+			the_post_thumbnail( 'flash-seo-card', $flash_seo_img_attrs );
 			?>
 		</a>
 	<?php endif; ?>
 
 	<div class="wp-seo-card-body">
-		<?php if ( ! empty( $flashseo_categories ) && ! is_wp_error( $flashseo_categories ) ) : ?>
+		<?php if ( is_sticky() || ( ! empty( $flash_seo_categories ) && ! is_wp_error( $flash_seo_categories ) ) ) : ?>
 			<div class="wp-seo-pills">
-				<a class="wp-seo-pill" href="<?php echo esc_url( get_category_link( $flashseo_categories[0]->term_id ) ); ?>">
-					<?php echo esc_html( $flashseo_categories[0]->name ); ?>
-				</a>
+				<?php if ( is_sticky() ) : ?>
+					<span class="wp-seo-pill wp-seo-pill-sticky"><?php esc_html_e( 'Featured', 'flash-seo' ); ?></span>
+				<?php endif; ?>
+				<?php if ( ! empty( $flash_seo_categories ) && ! is_wp_error( $flash_seo_categories ) ) : ?>
+					<a class="wp-seo-pill" href="<?php echo esc_url( get_category_link( $flash_seo_categories[0]->term_id ) ); ?>">
+						<?php echo esc_html( $flash_seo_categories[0]->name ); ?>
+					</a>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 
@@ -45,20 +50,20 @@ $flashseo_author_id  = (int) get_the_author_meta( 'ID' );
 
 		<p class="wp-seo-card-excerpt">
 			<?php
-			$flashseo_excerpt = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 22, '…' );
-			echo esc_html( $flashseo_excerpt );
+			$flash_seo_excerpt = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 22, '…' );
+			echo esc_html( $flash_seo_excerpt );
 			?>
 		</p>
 
 		<div class="wp-seo-meta">
 			<?php
-			$flashseo_author_name = $flashseo_author_id > 0 ? get_the_author_meta( 'display_name', $flashseo_author_id ) : '';
-			if ( $flashseo_author_id > 0 && '' !== $flashseo_author_name ) :
+			$flash_seo_author_name = $flash_seo_author_id > 0 ? get_the_author_meta( 'display_name', $flash_seo_author_id ) : '';
+			if ( $flash_seo_author_id > 0 && '' !== $flash_seo_author_name ) :
 				?>
-				<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flashseo_author_id ) ); ?>">
+				<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flash_seo_author_id ) ); ?>">
 					<?php
 					echo get_avatar(
-						$flashseo_author_id,
+						$flash_seo_author_id,
 						28,
 						'',
 						'',
@@ -68,11 +73,11 @@ $flashseo_author_id  = (int) get_the_author_meta( 'ID' );
 						)
 					);
 					?>
-					<span><?php echo esc_html( $flashseo_author_name ); ?></span>
+					<span><?php echo esc_html( $flash_seo_author_name ); ?></span>
 				</a>
 			<?php endif; ?>
 			<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
-			<span class="wp-seo-read-time"><?php echo esc_html( flashseo_reading_time() ); ?></span>
+			<span class="wp-seo-read-time"><?php echo esc_html( flash_seo_reading_time() ); ?></span>
 		</div>
 	</div>
 </article>

@@ -16,17 +16,17 @@ get_header();
 			<?php
 			while ( have_posts() ) :
 				the_post();
-				$flashseo_categories = get_the_category();
-				$flashseo_tags       = get_the_tags();
-				$flashseo_author_id  = (int) get_the_author_meta( 'ID' );
+				$flash_seo_categories = get_the_category();
+				$flash_seo_tags       = get_the_tags();
+				$flash_seo_author_id  = (int) get_the_author_meta( 'ID' );
 				?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'wp-seo-article wp-seo-glass-strong' ); ?>>
 					<header class="wp-seo-article-header">
 						<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 
-						<?php if ( ! empty( $flashseo_categories ) && ! is_wp_error( $flashseo_categories ) ) : ?>
+						<?php if ( ! empty( $flash_seo_categories ) && ! is_wp_error( $flash_seo_categories ) ) : ?>
 							<div class="wp-seo-pills">
-								<?php foreach ( $flashseo_categories as $cat ) : ?>
+								<?php foreach ( $flash_seo_categories as $cat ) : ?>
 									<a class="wp-seo-pill" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
 										<?php echo esc_html( $cat->name ); ?>
 									</a>
@@ -39,13 +39,13 @@ get_header();
 						<div class="wp-seo-meta wp-seo-article-meta">
 							<div class="wp-seo-meta-group">
 								<?php
-								$flashseo_author_name = $flashseo_author_id > 0 ? get_the_author_meta( 'display_name', $flashseo_author_id ) : '';
-								if ( $flashseo_author_id > 0 && '' !== $flashseo_author_name ) :
+								$flash_seo_author_name = $flash_seo_author_id > 0 ? get_the_author_meta( 'display_name', $flash_seo_author_id ) : '';
+								if ( $flash_seo_author_id > 0 && '' !== $flash_seo_author_name ) :
 									?>
-									<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flashseo_author_id ) ); ?>">
+									<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flash_seo_author_id ) ); ?>">
 										<?php
 										echo get_avatar(
-											$flashseo_author_id,
+											$flash_seo_author_id,
 											38,
 											'',
 											'',
@@ -56,7 +56,7 @@ get_header();
 										);
 										?>
 										<span class="wp-seo-author-stack">
-											<strong><?php echo esc_html( $flashseo_author_name ); ?></strong>
+											<strong><?php echo esc_html( $flash_seo_author_name ); ?></strong>
 											<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
 										</span>
 									</a>
@@ -65,15 +65,15 @@ get_header();
 								<?php endif; ?>
 							</div>
 							<div class="wp-seo-meta-group">
-								<span class="wp-seo-read-time"><?php echo esc_html( flashseo_reading_time() ); ?></span>
+								<span class="wp-seo-read-time"><?php echo esc_html( flash_seo_reading_time() ); ?></span>
 								<?php if ( comments_open() || get_comments_number() ) : ?>
 									<a class="wp-seo-comments-link" href="#comments">
 										<?php
-										$flashseo_count = (int) get_comments_number();
+										$flash_seo_count = (int) get_comments_number();
 										echo esc_html(
-											0 === $flashseo_count
-												? __( 'No comments', 'flashseo' )
-												: sprintf( /* translators: %d: comment count */ _n( '%d comment', '%d comments', $flashseo_count, 'flashseo' ), $flashseo_count )
+											0 === $flash_seo_count
+												? __( 'No comments', 'flash-seo' )
+												: sprintf( /* translators: %d: comment count */ _n( '%d comment', '%d comments', $flash_seo_count, 'flash-seo' ), $flash_seo_count )
 										);
 										?>
 									</a>
@@ -103,18 +103,18 @@ get_header();
 						the_content();
 						wp_link_pages(
 							array(
-								'before' => '<nav class="wp-seo-page-links" aria-label="' . esc_attr__( 'Page navigation', 'flashseo' ) . '">',
+								'before' => '<nav class="wp-seo-page-links" aria-label="' . esc_attr__( 'Page navigation', 'flash-seo' ) . '">',
 								'after'  => '</nav>',
 							)
 						);
 						?>
 					</div>
 
-					<?php if ( is_array( $flashseo_tags ) && ! empty( $flashseo_tags ) ) : ?>
+					<?php if ( is_array( $flash_seo_tags ) && ! empty( $flash_seo_tags ) ) : ?>
 						<footer class="wp-seo-article-tags">
-							<span class="wp-seo-tags-label"><?php esc_html_e( 'Tags:', 'flashseo' ); ?></span>
+							<span class="wp-seo-tags-label"><?php esc_html_e( 'Tags:', 'flash-seo' ); ?></span>
 							<div class="wp-seo-pills">
-								<?php foreach ( $flashseo_tags as $tag ) : ?>
+								<?php foreach ( $flash_seo_tags as $tag ) : ?>
 									<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>"><?php echo esc_html( $tag->name ); ?></a>
 								<?php endforeach; ?>
 							</div>
@@ -124,9 +124,9 @@ get_header();
 					<?php
 					the_post_navigation(
 						array(
-							'prev_text'          => '<span class="wp-seo-nav-label">' . esc_html__( 'Previous Article', 'flashseo' ) . '</span><span class="wp-seo-nav-title">%title</span>',
-							'next_text'          => '<span class="wp-seo-nav-label">' . esc_html__( 'Next Article', 'flashseo' ) . '</span><span class="wp-seo-nav-title">%title</span>',
-							'screen_reader_text' => __( 'Post navigation', 'flashseo' ),
+							'prev_text'          => '<span class="wp-seo-nav-label">' . esc_html__( 'Previous Article', 'flash-seo' ) . '</span><span class="wp-seo-nav-title">%title</span>',
+							'next_text'          => '<span class="wp-seo-nav-label">' . esc_html__( 'Next Article', 'flash-seo' ) . '</span><span class="wp-seo-nav-title">%title</span>',
+							'screen_reader_text' => __( 'Post navigation', 'flash-seo' ),
 							'class'              => 'wp-seo-post-nav',
 						)
 					);

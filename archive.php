@@ -24,15 +24,15 @@ get_header();
 			<?php if ( have_posts() ) : ?>
 				<div class="wp-seo-post-list">
 					<?php
-					$flashseo_idx = 0;
+					$flash_seo_idx = 0;
 					while ( have_posts() ) :
 						the_post();
 						get_template_part(
 							'template-parts/post-card',
 							null,
-							array( 'is_lcp' => ( 0 === $flashseo_idx ) )
+							array( 'is_lcp' => ( 0 === $flash_seo_idx ) )
 						);
-						++$flashseo_idx;
+						++$flash_seo_idx;
 					endwhile;
 					?>
 				</div>
@@ -41,17 +41,17 @@ get_header();
 				the_posts_pagination(
 					array(
 						'mid_size'           => 2,
-						'prev_text'          => __( 'Previous', 'flashseo' ),
-						'next_text'          => __( 'Next', 'flashseo' ),
-						'screen_reader_text' => __( 'Archive navigation', 'flashseo' ),
+						'prev_text'          => __( 'Previous', 'flash-seo' ),
+						'next_text'          => __( 'Next', 'flash-seo' ),
+						'screen_reader_text' => __( 'Archive navigation', 'flash-seo' ),
 						'class'              => 'wp-seo-pagination',
 					)
 				);
 				?>
 			<?php else : ?>
 				<section class="wp-seo-empty wp-seo-glass">
-					<h2><?php esc_html_e( 'Nothing found in this archive', 'flashseo' ); ?></h2>
-					<p><?php esc_html_e( 'Try searching or browsing another category.', 'flashseo' ); ?></p>
+					<h2><?php esc_html_e( 'Nothing found in this archive', 'flash-seo' ); ?></h2>
+					<p><?php esc_html_e( 'Try searching or browsing another category.', 'flash-seo' ); ?></p>
 					<?php get_search_form(); ?>
 				</section>
 			<?php endif; ?>

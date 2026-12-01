@@ -8,12 +8,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flashseo_opts = flashseo_get_options();
-if ( empty( $flashseo_opts['show_more_stories'] ) ) {
+$flash_seo_opts = flash_seo_get_options();
+if ( empty( $flash_seo_opts['show_more_stories'] ) ) {
 	return;
 }
 
-$flashseo_stories = get_posts(
+$flash_seo_stories = get_posts(
 	array(
 		'numberposts'         => 4,
 		'post_status'         => 'publish',
@@ -21,16 +21,16 @@ $flashseo_stories = get_posts(
 	)
 );
 
-if ( empty( $flashseo_stories ) ) {
+if ( empty( $flash_seo_stories ) ) {
 	return;
 }
 ?>
 <section class="wp-seo-more-stories" aria-labelledby="wp-seo-more-stories-heading">
 	<div class="wp-seo-container">
-		<h2 id="wp-seo-more-stories-heading" class="wp-seo-section-title"><?php esc_html_e( 'More Stories', 'flashseo' ); ?></h2>
+		<h2 id="wp-seo-more-stories-heading" class="wp-seo-section-title"><?php esc_html_e( 'More Stories', 'flash-seo' ); ?></h2>
 		<div class="wp-seo-story-grid">
 			<?php
-			foreach ( $flashseo_stories as $story ) :
+			foreach ( $flash_seo_stories as $story ) :
 				$story_author_id = (int) $story->post_author;
 				?>
 				<article class="wp-seo-story-card">
@@ -38,7 +38,7 @@ if ( empty( $flashseo_stories ) ) {
 						<?php
 						echo get_the_post_thumbnail(
 							$story->ID,
-							'flashseo-story',
+							'flash-seo-story',
 							array(
 								'class'    => 'wp-seo-story-bg',
 								'loading'  => 'lazy',

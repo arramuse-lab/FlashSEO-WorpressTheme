@@ -50,54 +50,39 @@ Built against modern [web.dev Core Web Vitals](https://web.dev/articles/vitals) 
 - **Zero Cumulative Layout Shift (`0.000 CLS`):** Explicit `width`, `height`, and CSS `aspect-ratio` reservations on every image and container.
 - **Fastest Possible LCP:** Automatic `<link rel="preload" as="image">` + `fetchpriority="high"` + `loading="eager"` on above-the-fold hero/featured media, with native `loading="lazy"` and `decoding="async"` below the fold.
 - **Self-Hosted Local WOFF2 Variable Fonts:** `Manrope` & `Inter` bundled locally with `<link rel="preload" as="font">` and `font-display: swap` — **0 external Google Fonts DNS/TLS round-trips**.
-- **Minimal Front-End Payload:** A single **~1.6 KB deferred vanilla JS** file (`assets/js/main.js`), zero jQuery on the front end, shallow DOM depth, `content-visibility: auto` on below-the-fold sections, WordPress emoji/bloat cleanup, and conditional unloading of unused core block CSS on non-singular pages.
+- **Minimal Front-End Payload:** A single **~1.6 KB deferred vanilla JS** file (`assets/js/main.js`), zero jQuery on the front end, shallow DOM depth, and `content-visibility: auto` on below-the-fold sections.
 
 ---
 
-### 3. Lighthouse Agentic Browsing Readiness
-Aligned with [Chrome Lighthouse Agentic Browsing scoring](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring):
+### 3. 100% WordPress.org Theme Directory Compliant + Companion Plugin
+Flash SEO passes the official **WordPress Theme Check Plugin** (`0` Required errors, `0` Warnings) by separating design from plugin functionality:
 
-- **Dynamic `/llms.txt` Endpoint:** Serves a structured `text/plain; charset=utf-8` Markdown overview of your site, primary categories, and latest articles (automatically yields if a physical `llms.txt` file exists).
-- **Declarative WebMCP Support:** Search forms expose semantic `toolname` and `tooldescription` attributes for agentic discovery.
-- **Clean Accessibility Tree:** Complete HTML5 landmarks, skip-to-content link, keyboard focus rings, and explicit programmatic labels on every interactive element (`0` unnamed interactive controls).
+- **Pure Theme (`main` branch / `flash-seo.zip`):** Clean `flash-seo` slug & text domain, `/languages/flash-seo.pot`, WCAG AA contrast defaults, native **Social Links Menu** (`Appearance → Menus`), editor stylesheet, all required classic theme CSS classes, and 100% GPLv2+ assets.
+- **Post-Activation Onboarding Notice:** After activating Flash SEO, a dismissible core WordPress `admin_notices` banner guides users to activate/install the optional **Flash SEO Companion** plugin or install any compatible popular WordPress.org SEO plugin (**Yoast SEO**, **Rank Math SEO**, **All in One SEO**, **SEOPress**, or **The SEO Framework**).
+- **Optional Companion Plugin ([`companion-plugin` branch](https://github.com/arramuse-lab/FlashSEO-WorpressTheme/tree/companion-plugin)):** Adds built-in Technical SEO (Meta Descriptions, Non-Singular Canonicals, `wp_robots` `noindex, follow` on search & 404, Open Graph, Twitter Cards, connected Schema.org `@graph` JSON-LD, WooCommerce `MerchantReturnPolicy`), dynamic `/llms.txt` Markdown endpoint for Lighthouse Agentic Browsing, and optional emoji/non-singular block CSS trimming — with **automatic yield** whenever any of the 5 major SEO plugins above is active:
 
----
-
-### 4. Built-In Technical SEO, Schema.org `@graph` & WooCommerce Enrichment
-Flash SEO ships with clean, standards-compliant technical SEO out of the box (`inc/seo.php`):
-
-- **Contextual Meta Descriptions** across homepage, singular posts/pages, category/tag/author archives, and fallbacks.
-- **Non-Singular Canonical Links** for homepage, paginated views, and archives (singular canonicals remain handled natively by WordPress core without duplicates; omitted on search & 404 views).
-- **Smart Robots Directives (`wp_robots`):** Outputs `noindex, follow` automatically on search results and 404 pages.
-- **Open Graph & Twitter Cards:** Complete social preview tags (`og:*`, `article:*`, `twitter:*`).
-- **Connected Schema.org `@graph` JSON-LD:** Linked `Organization`, `WebSite` (with `SearchAction`), `ImageObject`, `BreadcrumbList`, `WebPage` / `CollectionPage` / `SearchResultsPage` / `ProfilePage`, `BlogPosting`, and `Person` nodes.
-- **WooCommerce `MerchantReturnPolicy` Enrichment:** Configurable return country, return window (days), return method, return fees, and policy URL automatically injected into WooCommerce product offers and organisation structured data.
-
-#### Automatic SEO Plugin Yield
-To prevent duplicate meta tags or conflicting JSON-LD graphs, Flash SEO **automatically yields** all SEO and Schema output whenever any of these plugins is active:
-
-| SEO Plugin | Auto-Yield Status |
+| SEO Plugin | Compatibility / Auto-Yield |
 | --- | --- |
-| Yoast SEO | Automatic |
-| Rank Math SEO | Automatic |
-| All in One SEO (AIOSEO) | Automatic |
-| SEOPress | Automatic |
-| The SEO Framework | Automatic |
+| Yoast SEO | Full Compatibility & Auto-Yield |
+| Rank Math SEO | Full Compatibility & Auto-Yield |
+| All in One SEO (AIOSEO) | Full Compatibility & Auto-Yield |
+| SEOPress | Full Compatibility & Auto-Yield |
+| The SEO Framework | Full Compatibility & Auto-Yield |
 
 ---
 
 ## Installation
 
-### Option 1: Upload ZIP in WordPress Admin (Recommended)
-1. Download the theme archive: [Download Flash SEO (.zip)](https://github.com/arramuse-lab/FlashSEO-WorpressTheme/archive/refs/heads/main.zip)
-2. Go to **WordPress Dashboard → Appearance → Themes → Add New Theme → Upload Theme**.
-3. Upload the `.zip` file, click **Install Now**, and click **Activate**.
-4. Open **Appearance → Flash SEO Settings** to customise your preset, sidebar layout, border mode, colours, and SEO options.
+### Option 1: Upload WordPress.org-Ready ZIP (Recommended)
+1. Download the theme package (`flash-seo.zip`) from the [Releases](https://github.com/arramuse-lab/FlashSEO-WorpressTheme/releases) page (or clone `main` into `wp-content/themes/flash-seo`).
+2. Go to **WordPress Dashboard → Appearance → Themes → Add New Theme → Upload Theme**, upload `flash-seo.zip`, and click **Activate**.
+3. Open **Appearance → Flash SEO Settings** to customise your preset, sidebar layout, border mode, corner radius, and colours.
+4. *(Optional)* Follow the post-activation welcome notice to activate/upload **`flash-seo-companion.zip`** or install your preferred WordPress.org SEO plugin.
 
 ### Option 2: Git Clone into `wp-content/themes`
 ```bash
 cd wp-content/themes
-git clone https://github.com/arramuse-lab/FlashSEO-WorpressTheme.git flashseo
+git clone https://github.com/arramuse-lab/FlashSEO-WorpressTheme.git flash-seo
 ```
 Then activate **Flash SEO** from **Appearance → Themes**.
 
@@ -106,29 +91,32 @@ Then activate **Flash SEO** from **Appearance → Themes**.
 ## Theme Structure
 
 ```text
-FlashSEO-WorpressTheme/
+flash-seo/
 ├── assets/
 │   ├── css/
-│   │   ├── admin.css          # WP Dashboard settings styles
-│   │   └── theme.css          # 100% wp-seo-* front-end stylesheet
+│   │   ├── admin.css          # Scoped WP Dashboard settings styles
+│   │   ├── editor-style.css   # Editor typography parity
+│   │   └── theme.css          # 100% wp-seo-* front-end stylesheet + WP classic classes
 │   ├── fonts/
 │   │   ├── inter-variable-latin.woff2
 │   │   └── manrope-variable-latin.woff2
 │   ├── images/
-│   │   └── editor-avatar.jpg  # Original default author portrait
+│   │   └── default-avatar.svg # Original GPLv2+ default editor avatar
 │   └── js/
 │       ├── admin.js           # Preset switcher, sliders & media uploader
 │       └── main.js            # Lightweight deferred vanilla JS (~1.6 KB)
 ├── inc/
-│   ├── agentic.php            # Dynamic /llms.txt Markdown endpoint
-│   ├── performance.php        # CWV, LCP preload, font preload & bloat cleanup
-│   ├── seo.php                # Technical SEO, Schema @graph & WooCommerce return policy
+│   ├── admin-notice.php       # Dismissible onboarding & companion/SEO recommendation notice
+│   ├── breadcrumbs.php        # Semantic presentational breadcrumb trail
+│   ├── performance.php        # Presentational local font & LCP image preloading
 │   ├── settings.php           # WP Dashboard settings page & dynamic CSS tokens
-│   └── setup.php              # Theme supports, menus, icons & body classes
+│   └── setup.php              # Theme supports, menus (incl. Social Links Menu) & helpers
+├── languages/
+│   └── flash-seo.pot          # Translation template (text domain: flash-seo)
 ├── template-parts/
-│   ├── breadcrumbs.php        # Semantic breadcrumb navigation
+│   ├── breadcrumbs.php        # Accessible breadcrumb template
 │   ├── more-stories.php       # 4-column More Stories showcase
-│   └── post-card.php          # Editorial post card component
+│   └── post-card.php          # Editorial post card component (sticky-post ready)
 ├── 404.php
 ├── archive.php
 ├── comments.php

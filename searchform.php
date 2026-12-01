@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flashseo_search_id = wp_unique_id( 'wp-seo-search-input-' );
+$flash_seo_search_id = wp_unique_id( 'wp-seo-search-input-' );
 ?>
 <form
 	role="search"
@@ -16,21 +16,21 @@ $flashseo_search_id = wp_unique_id( 'wp-seo-search-input-' );
 	class="wp-seo-search-form"
 	action="<?php echo esc_url( home_url( '/' ) ); ?>"
 	toolname="search_articles"
-	tooldescription="Search published articles, tutorials and guides on this website by keyword."
+	tooldescription="<?php echo esc_attr__( 'Search published articles, tutorials and guides on this website by keyword.', 'flash-seo' ); ?>"
 >
-	<label class="wp-seo-sr-only" for="<?php echo esc_attr( $flashseo_search_id ); ?>">
-		<?php esc_html_e( 'Search articles', 'flashseo' ); ?>
+	<label class="wp-seo-sr-only" for="<?php echo esc_attr( $flash_seo_search_id ); ?>">
+		<?php esc_html_e( 'Search articles', 'flash-seo' ); ?>
 	</label>
 	<input
 		type="search"
-		id="<?php echo esc_attr( $flashseo_search_id ); ?>"
+		id="<?php echo esc_attr( $flash_seo_search_id ); ?>"
 		class="wp-seo-search-input"
 		name="s"
 		value="<?php echo esc_attr( get_search_query() ); ?>"
-		placeholder="<?php esc_attr_e( 'Search articles…', 'flashseo' ); ?>"
+		placeholder="<?php esc_attr_e( 'Search articles…', 'flash-seo' ); ?>"
 		required
 	/>
 	<button type="submit" class="wp-seo-btn wp-seo-search-submit">
-		<?php esc_html_e( 'Search', 'flashseo' ); ?>
+		<?php esc_html_e( 'Search', 'flash-seo' ); ?>
 	</button>
 </form>

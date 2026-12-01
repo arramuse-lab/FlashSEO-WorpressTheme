@@ -3,17 +3,17 @@ Theme Name: Flash SEO
 Theme URI: https://github.com/arramuse-lab/FlashSEO-WorpressTheme
 Author: Komara
 Author URI: https://github.com/arramuse-lab
-Description: Flash SEO is an ultra-fast, high-PageSpeed WordPress theme built with 100% clean wp-seo-* semantic markup, iOS-inspired crystal-clear Liquid Glass (plus Default White, Flat Box and Midnight Glass presets), configurable Right/Left/No Sidebar, Borderless mode, full WP Dashboard colour & radius customisation, Core Web Vitals & GTmetrix optimisations (LCP preload, local WOFF2 fonts, 0 CLS), Lighthouse Agentic Browsing readiness (/llms.txt + WebMCP search), and built-in Technical SEO & Schema.org @graph JSON-LD with WooCommerce MerchantReturnPolicy enrichment (auto-yields to Yoast SEO, Rank Math, AIOSEO, SEOPress and The SEO Framework).
+Description: Flash SEO is a lightweight, high-PageSpeed WordPress editorial theme built with clean semantic HTML5 markup, transparent Liquid Glass, Default White, Flat Box and Midnight Glass presets, configurable Right/Left/No Sidebar, Non-Border mode, full Dashboard colour and corner radius controls, local WOFF2 fonts, and Core Web Vitals asset preloading.
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: flashseo
-Tags: blog, news, two-columns, left-sidebar, right-sidebar, grid-layout, custom-colors, custom-logo, custom-menu, featured-images, theme-options, translation-ready, accessibility-ready
+Text Domain: flash-seo
+Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, grid-layout, custom-colors, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
 */
 
 /*
- * Front-end styles live in assets/css/theme.css and dynamic WP Dashboard settings.
+ * Front-end styles live in assets/css/theme.css and dynamic Appearance -> Flash SEO Settings.
  */

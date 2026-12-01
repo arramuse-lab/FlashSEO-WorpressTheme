@@ -1,52 +1,63 @@
 === Flash SEO ===
-Contributors: Komara
+Contributors: komara
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
-License: GNU General Public License v2 or later
+License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An ultra-fast, high-PageSpeed, Technical SEO & Agentic-Browsing-ready WordPress theme with crystal-clear iOS Liquid Glass, Default White, Flat Box and Midnight Glass designs customisable directly from the WordPress Dashboard.
+Fast WordPress editorial theme with Liquid Glass, Default White, Flat Box and Midnight Glass styles, Non-Border mode and local WOFF2 fonts.
 
 == Description ==
 
-Flash SEO is engineered from the ground up with clean `wp-seo-*` semantic HTML5 markup, minimal DOM depth, zero render-blocking scripts and full WP Dashboard customisation.
+Flash SEO is a lightweight, fast-loading WordPress editorial theme engineered with clean semantic HTML5 markup, minimal DOM depth, zero render-blocking scripts, and complete customisation directly from the WordPress Dashboard.
 
 Key features:
+
 * WP Dashboard Theme Settings (Appearance -> Flash SEO Settings):
-  - 1-click Design Presets: Liquid Glass (iOS Clear — default Non-Border with 5px corner radius), Default (White), Flat Box (0px sharp boxes) and Midnight Glass on a clean seamless background (no boxed or grid lines).
-  - Sidebar Position: Right Sidebar, Left Sidebar or No Sidebar (Full Width).
-  - Card & Panel Borders: Defaults to Non-Border (Borderless) and switchable to With Border across cards, sidebar panels, header, footer, inputs and thumbnails.
-  - Real-time sliders for Box Corner Radius (0–24px, default 5px), Liquid Glass Opacity (5–100%, default 18%) and Backdrop Blur (0–32px, default 18px).
-  - Full Colour Pickers for Canvas, Glass/Card Tint, Accent, Accent Hover, Heading, Body and Muted text.
-  - Customisable Header controls, Sidebar Author card (with WP Media Uploader), Social links, Newsletter card, More Stories showcase and Footer text.
-* High PageSpeed, GTmetrix & Core Web Vitals Optimisations:
-  - Self-hosted variable WOFF2 fonts (Manrope & Inter) with `<link rel="preload" as="font">` and zero external font lookups.
-  - Above-the-fold LCP image preload with `fetchpriority="high"` and `loading="eager"`; below-the-fold lazy loading with explicit `width`/`height` for 0.000 CLS.
-  - Deferred <1 KB vanilla JS navigation (zero jQuery on the front end) and optional unloading of unused core block CSS on archive/index/search/404 pages.
-  - `content-visibility: auto` on below-the-fold sections.
-* Lighthouse Agentic Browsing Readiness:
-  - Dynamic `/llms.txt` Markdown summary endpoint (auto-yields to physical files).
-  - Declarative WebMCP attributes (`toolname`, `tooldescription`) on the search form.
-  - Complete ARIA landmarks, explicit programmatic labels on every interactive control and shallow server-rendered accessibility tree.
-* Technical SEO & Schema.org JSON-LD (automatically yields when Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework is active):
-  - Contextual meta descriptions across posts, pages, archives and homepage.
-  - Non-singular canonical links for home, pagination and archives (singular handled by core without duplicates; omitted on search and 404).
-  - `wp_robots` filtering (`noindex, follow`) on search results and 404 views.
-  - Complete Open Graph and Twitter Cards metadata.
-  - Connected Schema.org `@graph` JSON-LD (Organization, WebSite + SearchAction, ImageObject, BreadcrumbList, WebPage/CollectionPage/SearchResultsPage/ProfilePage, BlogPosting, Person).
-  - WooCommerce `MerchantReturnPolicy` enrichment for product offers and store organisation schema.
+  * 1-click Design Presets: Liquid Glass (iOS Clear — default Non-Border with 5px corner radius), Default (White), Flat Box (0px sharp boxes), and Midnight Glass on a clean seamless background with no boxed or grid lines.
+  * Sidebar Position: Right Sidebar, Left Sidebar, or No Sidebar (Full Width).
+  * Card & Panel Borders: Defaults to Non-Border (Borderless) and switchable to With Border across cards, sidebar panels, header, footer, inputs, and thumbnails.
+  * Real-time sliders for Box Corner Radius (0-24px, default 5px), Liquid Glass Opacity (5-100%, default 18%), and Backdrop Blur (0-32px, default 18px).
+  * Full Colour Pickers for Canvas, Glass/Card Tint, Accent, Accent Hover, Heading, Body, and Muted text (WCAG AA contrast defaults).
+  * Customisable Header controls, Sidebar Author card (with WordPress Media Uploader), Newsletter CTA card, More Stories 4-column showcase, and Footer text.
+* Native WordPress Social Links Menu: Assign your links to Appearance -> Menus -> Social Links Menu for auto-detected inline SVG social icons.
+* Fast Loading & Core Web Vitals Focus:
+  * Self-hosted variable WOFF2 fonts (Manrope & Inter) with head preload and zero external font requests.
+  * Above-the-fold featured image preload with fetchpriority="high" and loading="eager", plus explicit dimensions for visual stability.
+  * Lightweight deferred vanilla JavaScript navigation (zero jQuery on the front end).
+* SEO Plugin Friendly: Clean single H1 hierarchy, semantic landmarks, breadcrumbs, and seamless compatibility with the optional Flash SEO Companion plugin as well as popular WordPress.org SEO plugins.
 
 == Installation ==
 
 1. In your WordPress admin panel, go to Appearance -> Themes and click "Add New Theme".
-2. Upload the Flash SEO zip archive and activate it.
-3. Open Appearance -> Flash SEO Settings to select your design preset, sidebar position, borderless toggle, colours and SEO/performance options.
+2. Upload the `flash-seo.zip` archive and click "Activate".
+3. Open Appearance -> Flash SEO Settings to select your design preset, sidebar position, border mode, corner radius, colours, and layout options.
+4. Optionally assign menus under Appearance -> Menus to Primary Navigation, Social Links Menu, and Footer Links.
+
+== Frequently Asked Questions ==
+
+= How do I enable Technical SEO, Schema.org JSON-LD, or /llms.txt? =
+
+In line with WordPress.org theme guidelines, Flash SEO keeps design strictly separated from plugin functionality. After activation you may install the optional Flash SEO Companion plugin or any popular WordPress.org SEO plugin.
+
+= How do I switch between Liquid Glass, Default White, Flat Box, and Midnight Glass? =
+
+Go to Appearance -> Flash SEO Settings, select any of the four preset tiles, adjust borders or corner radius if desired, and click Save Flash SEO Settings.
+
+= How do I add social media icons? =
+
+Go to Appearance -> Menus, create a menu with Custom Links to your social profiles, and assign it to the "Social Links Menu" display location.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
 
 == Copyright ==
 
-Flash SEO WordPress Theme, Copyright (C) 2026 Komara.
+Flash SEO WordPress Theme, Copyright 2026 Komara.
 Flash SEO is distributed under the terms of the GNU General Public License v2 or later.
 
 This program is free software: you can redistribute it and/or modify
@@ -59,13 +70,9 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
-== Third-Party Resources ==
+== Resources ==
 
-* Manrope font — SIL Open Font License 1.1 (https://github.com/sharanda/manrope)
-* Inter font — SIL Open Font License 1.1 (https://github.com/rsms/inter)
-* Default sidebar editor portrait (assets/images/editor-avatar.jpg) — Original artwork created for Flash SEO, licensed under GPLv2 or later.
-
-== Changelog ==
-
-= 1.0.0 =
-* Initial release.
+* Manrope Font — Copyright 2018-2023 Mikhail Sharanda, SIL Open Font License 1.1, https://github.com/sharanda/manrope
+* Inter Font — Copyright 2016-2024 Rasmus Andersson, SIL Open Font License 1.1, https://github.com/rsms/inter
+* Default Editor Avatar (`assets/images/default-avatar.svg`) — Copyright 2026 Komara, GNU General Public License v2 or later.
+* Theme Screenshot (`screenshot.png`) — Original vector/UI demonstration artwork, Copyright 2026 Komara, GNU General Public License v2 or later.

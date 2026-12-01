@@ -22,7 +22,7 @@
 			$('#wp_seo_box_radius').val(p.box_radius).trigger('input');
 			$('#wp_seo_glass_opacity').val(p.glass_opacity).trigger('input');
 			$('#wp_seo_glass_blur').val(p.glass_blur).trigger('input');
-			$('input[name="flashseo_options[borderless]"][value="' + (p.borderless ? '1' : '0') + '"]').prop('checked', true);
+			$('input[name="flash_seo_options[borderless]"][value="' + (p.borderless ? '1' : '0') + '"]').prop('checked', true);
 			$('#wp_seo_ambient_glow').prop('checked', !!p.ambient_glow);
 
 			var colors = [

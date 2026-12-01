@@ -43,7 +43,7 @@ get_header();
 					the_content();
 					wp_link_pages(
 						array(
-							'before' => '<nav class="wp-seo-page-links" aria-label="' . esc_attr__( 'Page navigation', 'flashseo' ) . '">',
+							'before' => '<nav class="wp-seo-page-links" aria-label="' . esc_attr__( 'Page navigation', 'flash-seo' ) . '">',
 							'after'  => '</nav>',
 						)
 					);

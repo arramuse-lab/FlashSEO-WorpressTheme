@@ -407,6 +407,8 @@ body.wp-seo-borderless.wp-seo-preset-midnight-glass .wp-seo-comments .comment-fo
 .wp-seo-social-youtube { background: #dc2626; }
 .wp-seo-social-linkedin { background: #0a66c2; }
 .wp-seo-social-pinterest { background: #bd081c; }
+.wp-seo-social-github { background: #24292f; }
+.wp-seo-social-link { background: var(--wp-seo-accent, #007aff); }
 
 .wp-seo-social-outline {
 	display: inline-flex;
@@ -489,7 +491,7 @@ body.wp-seo-borderless.wp-seo-preset-midnight-glass .wp-seo-comments .comment-fo
 }
 
 .wp-seo-search-input::placeholder {
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 }
 
 /* Main Grid & Sidebar Positioning (Right / Left / None) */
@@ -664,7 +666,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.65rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.8125rem;
 }
 
@@ -688,7 +690,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 
 .wp-seo-date,
 .wp-seo-read-time {
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.8125rem;
 }
 
@@ -728,7 +730,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 
 .wp-seo-author-role {
 	margin: 0 0 0.6rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.8125rem;
 }
 
@@ -850,7 +852,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 }
 
 .wp-seo-cat-count {
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.85rem;
 }
 
@@ -972,7 +974,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 
 .wp-seo-archive-desc {
 	margin-top: 0.5rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.9375rem;
 }
 
@@ -988,7 +990,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 .wp-seo-breadcrumbs {
 	margin-bottom: 0.65rem;
 	font-size: 0.8125rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 }
 
 .wp-seo-breadcrumbs-list {
@@ -1002,7 +1004,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 }
 
 .wp-seo-breadcrumbs a {
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 }
 
 .wp-seo-breadcrumbs a:hover {
@@ -1146,7 +1148,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	font-size: 0.75rem;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 }
 
 /* Pagination */
@@ -1254,7 +1256,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 
 .wp-seo-comment-list .comment-metadata {
 	font-size: 0.8125rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	margin-bottom: 0.5rem;
 }
 
@@ -1330,7 +1332,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 .wp-seo-404-desc {
 	margin: 0 auto 1.5rem;
 	max-width: 460px;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 }
 
 .wp-seo-404-search {
@@ -1358,7 +1360,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 
 .wp-seo-footer-about {
 	margin: 0.9rem 0 1.2rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.9rem;
 	line-height: 1.65;
 }
@@ -1419,7 +1421,7 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-	color: var(--wp-seo-muted, #64748b);
+	color: var(--wp-seo-muted, #475569);
 	font-size: 0.825rem;
 }
 
@@ -1527,3 +1529,65 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* WordPress Core Classic Theme Required Styles */
+.sticky {
+	position: relative;
+	box-shadow: inset 3px 0 0 var(--wp-seo-accent, #007aff), var(--wp-seo-highlight), var(--wp-seo-shadow);
+}
+
+.wp-seo-pill-sticky {
+	background-color: var(--wp-seo-heading, #0f172a);
+	color: #ffffff;
+}
+
+.bypostauthor > .comment-body {
+	background: rgba(var(--wp-seo-accent-rgb, 0, 122, 255), 0.06);
+	padding: 0.85rem 1rem;
+	border-radius: var(--wp-seo-radius-control, 4px);
+}
+
+.alignleft {
+	float: left;
+	margin: 0.35rem 1.5rem 1rem 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0.35rem 0 1rem 1.5rem;
+}
+
+.aligncenter {
+	display: block;
+	margin: 1.25rem auto;
+	clear: both;
+}
+
+.alignwide {
+	max-width: 100%;
+	margin-inline: auto;
+}
+
+.alignfull {
+	width: 100%;
+	max-width: 100%;
+}
+
+.wp-caption {
+	max-width: 100%;
+	margin-bottom: 1.5rem;
+}
+
+.wp-caption img {
+	display: block;
+	margin-inline: auto;
+}
+
+.wp-caption-text,
+.gallery-caption {
+	margin-top: 0.5rem;
+	font-size: 0.85rem;
+	color: var(--wp-seo-muted, #475569);
+	text-align: center;
+}
+

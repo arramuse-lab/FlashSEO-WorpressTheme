@@ -8,31 +8,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flashseo_opts    = flashseo_get_options();
-$flashseo_socials = array(
-	'facebook'  => array(
-		'label' => __( 'Facebook', 'flashseo' ),
-		'url'   => $flashseo_opts['social_facebook'],
-	),
-	'instagram' => array(
-		'label' => __( 'Instagram', 'flashseo' ),
-		'url'   => $flashseo_opts['social_instagram'],
-	),
-	'x'         => array(
-		'label' => __( 'X', 'flashseo' ),
-		'url'   => $flashseo_opts['social_x'],
-	),
-	'linkedin'  => array(
-		'label' => __( 'LinkedIn', 'flashseo' ),
-		'url'   => $flashseo_opts['social_linkedin'],
-	),
-	'youtube'   => array(
-		'label' => __( 'YouTube', 'flashseo' ),
-		'url'   => $flashseo_opts['social_youtube'],
-	),
-);
+$flash_seo_opts        = flash_seo_get_options();
+$flash_seo_footer_about = '' !== trim( (string) $flash_seo_opts['footer_about'] )
+	? $flash_seo_opts['footer_about']
+	: get_bloginfo( 'description' );
 
-$flashseo_footer_cats = get_categories(
+$flash_seo_footer_cats = get_categories(
 	array(
 		'orderby'    => 'count',
 		'order'      => 'DESC',
@@ -41,7 +22,7 @@ $flashseo_footer_cats = get_categories(
 	)
 );
 
-$flashseo_footer_posts = get_posts(
+$flash_seo_footer_posts = get_posts(
 	array(
 		'numberposts'         => 3,
 		'post_status'         => 'publish',
@@ -49,7 +30,7 @@ $flashseo_footer_posts = get_posts(
 	)
 );
 
-$flashseo_footer_tags = get_tags(
+$flash_seo_footer_tags = get_tags(
 	array(
 		'orderby' => 'count',
 		'order'   => 'DESC',
@@ -69,34 +50,21 @@ $flashseo_footer_tags = get_tags(
 				<p class="wp-seo-site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></p>
 			</div>
 
-			<?php if ( '' !== $flashseo_opts['footer_about'] ) : ?>
-				<p class="wp-seo-footer-about"><?php echo esc_html( $flashseo_opts['footer_about'] ); ?></p>
+			<?php if ( '' !== $flash_seo_footer_about ) : ?>
+				<p class="wp-seo-footer-about"><?php echo esc_html( $flash_seo_footer_about ); ?></p>
 			<?php endif; ?>
 
-			<ul class="wp-seo-social-list" aria-label="<?php esc_attr_e( 'Footer Social Links', 'flashseo' ); ?>">
-				<?php
-				foreach ( $flashseo_socials as $network => $item ) :
-					if ( '' === $item['url'] ) {
-						continue;
-					}
-					?>
-					<li>
-						<a class="wp-seo-social-outline" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $item['label'] ); ?>">
-							<?php echo flashseo_icon_svg( $network ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			<?php flash_seo_render_social_menu( 'outline', '', __( 'Footer Social Links', 'flash-seo' ) ); ?>
 		</div>
 
 		<div class="wp-seo-footer-col">
-			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Categories', 'flashseo' ); ?></h2>
-			<?php if ( ! empty( $flashseo_footer_cats ) && ! is_wp_error( $flashseo_footer_cats ) ) : ?>
+			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Categories', 'flash-seo' ); ?></h2>
+			<?php if ( ! empty( $flash_seo_footer_cats ) && ! is_wp_error( $flash_seo_footer_cats ) ) : ?>
 				<ul class="wp-seo-cat-list">
-					<?php foreach ( $flashseo_footer_cats as $cat ) : ?>
+					<?php foreach ( $flash_seo_footer_cats as $flash_seo_cat ) : ?>
 						<li>
-							<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>"><?php echo esc_html( $cat->name ); ?></a>
-							<span class="wp-seo-cat-count" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: post count */ __( '%d posts', 'flashseo' ), $cat->count ) ); ?>">(<?php echo (int) $cat->count; ?>)</span>
+							<a href="<?php echo esc_url( get_category_link( $flash_seo_cat->term_id ) ); ?>"><?php echo esc_html( $flash_seo_cat->name ); ?></a>
+							<span class="wp-seo-cat-count" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: post count */ __( '%d posts', 'flash-seo' ), $flash_seo_cat->count ) ); ?>">(<?php echo (int) $flash_seo_cat->count; ?>)</span>
 						</li>
 					<?php endforeach; ?>
 				</ul>
@@ -104,17 +72,17 @@ $flashseo_footer_tags = get_tags(
 		</div>
 
 		<div class="wp-seo-footer-col">
-			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Recent Posts', 'flashseo' ); ?></h2>
-			<?php if ( ! empty( $flashseo_footer_posts ) ) : ?>
+			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Recent Posts', 'flash-seo' ); ?></h2>
+			<?php if ( ! empty( $flash_seo_footer_posts ) ) : ?>
 				<ul class="wp-seo-mini-list">
-					<?php foreach ( $flashseo_footer_posts as $recent_post ) : ?>
+					<?php foreach ( $flash_seo_footer_posts as $flash_seo_recent_post ) : ?>
 						<li class="wp-seo-mini-item">
-							<?php if ( has_post_thumbnail( $recent_post->ID ) ) : ?>
-								<a class="wp-seo-mini-thumb" href="<?php echo esc_url( get_permalink( $recent_post->ID ) ); ?>" tabindex="-1" aria-hidden="true">
+							<?php if ( has_post_thumbnail( $flash_seo_recent_post->ID ) ) : ?>
+								<a class="wp-seo-mini-thumb" href="<?php echo esc_url( get_permalink( $flash_seo_recent_post->ID ) ); ?>" tabindex="-1" aria-hidden="true">
 									<?php
 									echo get_the_post_thumbnail(
-										$recent_post->ID,
-										'flashseo-thumb',
+										$flash_seo_recent_post->ID,
+										'flash-seo-thumb',
 										array(
 											'loading'  => 'lazy',
 											'decoding' => 'async',
@@ -127,8 +95,8 @@ $flashseo_footer_tags = get_tags(
 								</a>
 							<?php endif; ?>
 							<div class="wp-seo-mini-body">
-								<h3 class="wp-seo-mini-title"><a href="<?php echo esc_url( get_permalink( $recent_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $recent_post->ID ) ); ?></a></h3>
-								<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $recent_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $recent_post->ID ) ); ?></time>
+								<h3 class="wp-seo-mini-title"><a href="<?php echo esc_url( get_permalink( $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $flash_seo_recent_post->ID ) ); ?></a></h3>
+								<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_recent_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $flash_seo_recent_post->ID ) ); ?></time>
 							</div>
 						</li>
 					<?php endforeach; ?>
@@ -137,27 +105,27 @@ $flashseo_footer_tags = get_tags(
 		</div>
 
 		<div class="wp-seo-footer-col">
-			<?php if ( ! empty( $flashseo_footer_tags ) && ! is_wp_error( $flashseo_footer_tags ) ) : ?>
-				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Popular Topics', 'flashseo' ); ?></h2>
+			<?php if ( ! empty( $flash_seo_footer_tags ) && ! is_wp_error( $flash_seo_footer_tags ) ) : ?>
+				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Popular Topics', 'flash-seo' ); ?></h2>
 				<div class="wp-seo-tag-cloud">
-					<?php foreach ( $flashseo_footer_tags as $tag ) : ?>
-						<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>"><?php echo esc_html( $tag->name ); ?></a>
+					<?php foreach ( $flash_seo_footer_tags as $flash_seo_tag ) : ?>
+						<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $flash_seo_tag->term_id ) ); ?>"><?php echo esc_html( $flash_seo_tag->name ); ?></a>
 					<?php endforeach; ?>
 				</div>
 			<?php else : ?>
 				<?php
-				$flashseo_footer_pages = get_pages(
+				$flash_seo_footer_pages = get_pages(
 					array(
 						'number'      => 6,
 						'sort_column' => 'menu_order,post_title',
 					)
 				);
 				?>
-				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Quick Links', 'flashseo' ); ?></h2>
+				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Quick Links', 'flash-seo' ); ?></h2>
 				<ul class="wp-seo-cat-list">
-					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'flashseo' ); ?></a></li>
-					<?php foreach ( $flashseo_footer_pages as $footer_page ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $footer_page->ID ) ); ?>"><?php echo esc_html( $footer_page->post_title ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'flash-seo' ); ?></a></li>
+					<?php foreach ( $flash_seo_footer_pages as $flash_seo_footer_page ) : ?>
+						<li><a href="<?php echo esc_url( get_permalink( $flash_seo_footer_page->ID ) ); ?>"><?php echo esc_html( $flash_seo_footer_page->post_title ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
@@ -168,12 +136,12 @@ $flashseo_footer_tags = get_tags(
 		<div class="wp-seo-container wp-seo-footer-bar">
 			<p>
 				<?php
-				if ( '' !== $flashseo_opts['footer_copyright'] ) {
-					echo esc_html( $flashseo_opts['footer_copyright'] );
+				if ( '' !== $flash_seo_opts['footer_copyright'] ) {
+					echo esc_html( $flash_seo_opts['footer_copyright'] );
 				} else {
 					printf(
 						/* translators: 1: Year, 2: Site Name. */
-						esc_html__( '© %1$s %2$s. All rights reserved.', 'flashseo' ),
+						esc_html__( '© %1$s %2$s. All rights reserved.', 'flash-seo' ),
 						esc_html( gmdate( 'Y' ) ),
 						esc_html( get_bloginfo( 'name' ) )
 					);
@@ -181,7 +149,7 @@ $flashseo_footer_tags = get_tags(
 				?>
 			</p>
 			<?php if ( has_nav_menu( 'footer' ) ) : ?>
-				<nav class="wp-seo-footer-nav" aria-label="<?php esc_attr_e( 'Footer Navigation', 'flashseo' ); ?>">
+				<nav class="wp-seo-footer-nav" aria-label="<?php esc_attr_e( 'Footer Navigation', 'flash-seo' ); ?>">
 					<?php
 					wp_nav_menu(
 						array(
@@ -198,8 +166,8 @@ $flashseo_footer_tags = get_tags(
 					<?php
 					printf(
 						/* translators: %s: WordPress link. */
-						esc_html__( 'Powered by %s', 'flashseo' ),
-						'<a href="' . esc_url( __( 'https://wordpress.org', 'flashseo' ) ) . '" rel="nofollow">WordPress</a>'
+						esc_html__( 'Powered by %s', 'flash-seo' ),
+						'<a href="' . esc_url( __( 'https://wordpress.org', 'flash-seo' ) ) . '" rel="nofollow">WordPress</a>'
 					);
 					?>
 				</p>

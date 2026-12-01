@@ -8,49 +8,20 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$flashseo_opts = flashseo_get_options();
-if ( 'none' === $flashseo_opts['sidebar_position'] ) {
+$flash_seo_opts = flash_seo_get_options();
+if ( 'none' === $flash_seo_opts['sidebar_position'] ) {
 	return;
 }
 
-$flashseo_avatar_url = '' !== $flashseo_opts['author_avatar']
-	? $flashseo_opts['author_avatar']
-	: get_theme_file_uri( 'assets/images/editor-avatar.jpg' );
+$flash_seo_author_name = '' !== trim( (string) $flash_seo_opts['author_name'] )
+	? $flash_seo_opts['author_name']
+	: get_bloginfo( 'name' );
 
-$flashseo_author_socials = array(
-	'facebook'  => array(
-		'label' => __( 'Facebook', 'flashseo' ),
-		'url'   => $flashseo_opts['social_facebook'],
-	),
-	'instagram' => array(
-		'label' => __( 'Instagram', 'flashseo' ),
-		'url'   => $flashseo_opts['social_instagram'],
-	),
-	'x'         => array(
-		'label' => __( 'X', 'flashseo' ),
-		'url'   => $flashseo_opts['social_x'],
-	),
-	'linkedin'  => array(
-		'label' => __( 'LinkedIn', 'flashseo' ),
-		'url'   => $flashseo_opts['social_linkedin'],
-	),
-);
+$flash_seo_avatar_url = '' !== $flash_seo_opts['author_avatar']
+	? $flash_seo_opts['author_avatar']
+	: get_theme_file_uri( 'assets/images/default-avatar.svg' );
 
-$flashseo_follow_socials = array_merge(
-	$flashseo_author_socials,
-	array(
-		'youtube'   => array(
-			'label' => __( 'YouTube', 'flashseo' ),
-			'url'   => $flashseo_opts['social_youtube'],
-		),
-		'pinterest' => array(
-			'label' => __( 'Pinterest', 'flashseo' ),
-			'url'   => $flashseo_opts['social_pinterest'],
-		),
-	)
-);
-
-$flashseo_latest_posts = get_posts(
+$flash_seo_latest_posts = get_posts(
 	array(
 		'numberposts'         => 4,
 		'post_status'         => 'publish',
@@ -58,7 +29,7 @@ $flashseo_latest_posts = get_posts(
 	)
 );
 
-$flashseo_sidebar_cats = get_categories(
+$flash_seo_sidebar_cats = get_categories(
 	array(
 		'orderby'    => 'name',
 		'order'      => 'ASC',
@@ -67,61 +38,48 @@ $flashseo_sidebar_cats = get_categories(
 	)
 );
 ?>
-<aside class="wp-seo-sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'flashseo' ); ?>">
-	<?php if ( ! empty( $flashseo_opts['show_author_card'] ) && ! is_single() ) : ?>
-		<section class="wp-seo-widget wp-seo-glass wp-seo-author-card" aria-label="<?php esc_attr_e( 'About the Editor', 'flashseo' ); ?>">
+<aside class="wp-seo-sidebar" aria-label="<?php esc_attr_e( 'Sidebar', 'flash-seo' ); ?>">
+	<?php if ( ! empty( $flash_seo_opts['show_author_card'] ) && ! is_single() ) : ?>
+		<section class="wp-seo-widget wp-seo-glass wp-seo-author-card" aria-label="<?php esc_attr_e( 'About the Editor', 'flash-seo' ); ?>">
 			<div class="wp-seo-author-row">
 				<img
 					class="wp-seo-author-avatar"
-					src="<?php echo esc_url( $flashseo_avatar_url ); ?>"
-					alt="<?php echo esc_attr( $flashseo_opts['author_name'] ); ?>"
+					src="<?php echo esc_url( $flash_seo_avatar_url ); ?>"
+					alt="<?php echo esc_attr( $flash_seo_author_name ); ?>"
 					width="68"
 					height="68"
 					loading="lazy"
 					decoding="async"
 				/>
 				<div class="wp-seo-author-info">
-					<h2 class="wp-seo-author-name"><?php echo esc_html( $flashseo_opts['author_name'] ); ?></h2>
-					<?php if ( '' !== $flashseo_opts['author_role'] ) : ?>
-						<p class="wp-seo-author-role"><?php echo esc_html( $flashseo_opts['author_role'] ); ?></p>
+					<h2 class="wp-seo-author-name"><?php echo esc_html( $flash_seo_author_name ); ?></h2>
+					<?php if ( '' !== $flash_seo_opts['author_role'] ) : ?>
+						<p class="wp-seo-author-role"><?php echo esc_html( $flash_seo_opts['author_role'] ); ?></p>
 					<?php endif; ?>
-					<ul class="wp-seo-social-list" aria-label="<?php esc_attr_e( 'Author Social Links', 'flashseo' ); ?>">
-						<?php
-						foreach ( $flashseo_author_socials as $network => $item ) :
-							if ( '' === $item['url'] ) {
-								continue;
-							}
-							?>
-							<li>
-								<a class="wp-seo-social-orb wp-seo-social-<?php echo esc_attr( $network ); ?>" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $item['label'] ); ?>">
-									<?php echo flashseo_icon_svg( $network ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								</a>
-							</li>
-						<?php endforeach; ?>
-					</ul>
+					<?php flash_seo_render_social_menu( 'orb', '', __( 'Editor Social Links', 'flash-seo' ) ); ?>
 				</div>
 			</div>
 		</section>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $flashseo_latest_posts ) ) : ?>
+	<?php if ( ! empty( $flash_seo_latest_posts ) ) : ?>
 		<section class="wp-seo-widget wp-seo-glass">
-			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Latest Posts', 'flashseo' ); ?></h2>
+			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Latest Posts', 'flash-seo' ); ?></h2>
 			<ul class="wp-seo-sidebar-posts">
-				<?php foreach ( $flashseo_latest_posts as $item_post ) : ?>
+				<?php foreach ( $flash_seo_latest_posts as $flash_seo_item_post ) : ?>
 					<li class="wp-seo-sidebar-post">
 						<div class="wp-seo-sidebar-post-body">
 							<h3 class="wp-seo-sidebar-post-title">
-								<a href="<?php echo esc_url( get_permalink( $item_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $item_post->ID ) ); ?></a>
+								<a href="<?php echo esc_url( get_permalink( $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $flash_seo_item_post->ID ) ); ?></a>
 							</h3>
-							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $item_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y', $item_post->ID ) ); ?></time>
+							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $flash_seo_item_post->ID ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y', $flash_seo_item_post->ID ) ); ?></time>
 						</div>
-						<?php if ( has_post_thumbnail( $item_post->ID ) ) : ?>
-							<a class="wp-seo-sidebar-thumb" href="<?php echo esc_url( get_permalink( $item_post->ID ) ); ?>" tabindex="-1" aria-hidden="true">
+						<?php if ( has_post_thumbnail( $flash_seo_item_post->ID ) ) : ?>
+							<a class="wp-seo-sidebar-thumb" href="<?php echo esc_url( get_permalink( $flash_seo_item_post->ID ) ); ?>" tabindex="-1" aria-hidden="true">
 								<?php
 								echo get_the_post_thumbnail(
-									$item_post->ID,
-									'flashseo-thumb',
+									$flash_seo_item_post->ID,
+									'flash-seo-thumb',
 									array(
 										'loading'  => 'lazy',
 										'decoding' => 'async',
@@ -139,52 +97,40 @@ $flashseo_sidebar_cats = get_categories(
 		</section>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $flashseo_opts['show_newsletter'] ) ) : ?>
+	<?php if ( ! empty( $flash_seo_opts['show_newsletter'] ) ) : ?>
 		<section id="newsletter" class="wp-seo-widget wp-seo-newsletter">
-			<h2 class="wp-seo-newsletter-title"><?php echo esc_html( $flashseo_opts['newsletter_title'] ); ?></h2>
-			<?php if ( '' !== $flashseo_opts['newsletter_desc'] ) : ?>
-				<p class="wp-seo-newsletter-desc"><?php echo esc_html( $flashseo_opts['newsletter_desc'] ); ?></p>
+			<h2 class="wp-seo-newsletter-title"><?php echo esc_html( $flash_seo_opts['newsletter_title'] ); ?></h2>
+			<?php if ( '' !== $flash_seo_opts['newsletter_desc'] ) : ?>
+				<p class="wp-seo-newsletter-desc"><?php echo esc_html( $flash_seo_opts['newsletter_desc'] ); ?></p>
 			<?php endif; ?>
-			<a class="wp-seo-btn wp-seo-btn-crystal" href="<?php echo esc_url( $flashseo_opts['newsletter_btn_url'] ); ?>">
-				<?php echo esc_html( $flashseo_opts['newsletter_btn_text'] ); ?>
+			<a class="wp-seo-btn wp-seo-btn-crystal" href="<?php echo esc_url( $flash_seo_opts['newsletter_btn_url'] ); ?>">
+				<?php echo esc_html( $flash_seo_opts['newsletter_btn_text'] ); ?>
 			</a>
 		</section>
 	<?php endif; ?>
 
-	<?php if ( ! empty( $flashseo_sidebar_cats ) && ! is_wp_error( $flashseo_sidebar_cats ) ) : ?>
+	<?php if ( ! empty( $flash_seo_sidebar_cats ) && ! is_wp_error( $flash_seo_sidebar_cats ) ) : ?>
 		<section class="wp-seo-widget wp-seo-glass">
-			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Categories', 'flashseo' ); ?></h2>
+			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Categories', 'flash-seo' ); ?></h2>
 			<ul class="wp-seo-cat-list">
-				<?php foreach ( $flashseo_sidebar_cats as $cat ) : ?>
+				<?php foreach ( $flash_seo_sidebar_cats as $flash_seo_cat ) : ?>
 					<li>
-						<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>"><?php echo esc_html( $cat->name ); ?></a>
-						<span class="wp-seo-cat-count" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: post count */ __( '%d posts', 'flashseo' ), $cat->count ) ); ?>">(<?php echo (int) $cat->count; ?>)</span>
+						<a href="<?php echo esc_url( get_category_link( $flash_seo_cat->term_id ) ); ?>"><?php echo esc_html( $flash_seo_cat->name ); ?></a>
+						<span class="wp-seo-cat-count" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: post count */ __( '%d posts', 'flash-seo' ), $flash_seo_cat->count ) ); ?>">(<?php echo (int) $flash_seo_cat->count; ?>)</span>
 					</li>
 				<?php endforeach; ?>
 			</ul>
 		</section>
 	<?php endif; ?>
 
-	<section class="wp-seo-widget wp-seo-glass">
-		<h2 class="wp-seo-section-title"><?php esc_html_e( 'Follow Us', 'flashseo' ); ?></h2>
-		<ul class="wp-seo-follow-grid">
-			<?php
-			foreach ( $flashseo_follow_socials as $network => $item ) :
-				if ( '' === $item['url'] ) {
-					continue;
-				}
-				?>
-				<li>
-					<a class="wp-seo-follow-pill wp-seo-social-<?php echo esc_attr( $network ); ?>" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php echo flashseo_icon_svg( $network ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<span><?php echo esc_html( $item['label'] ); ?></span>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</section>
+	<?php if ( has_nav_menu( 'social' ) ) : ?>
+		<section class="wp-seo-widget wp-seo-glass">
+			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Connect', 'flash-seo' ); ?></h2>
+			<?php flash_seo_render_social_menu( 'pill', '', __( 'Social Links', 'flash-seo' ) ); ?>
+		</section>
+	<?php endif; ?>
 
-	<?php if ( ! empty( $flashseo_opts['show_extra_widgets'] ) && is_active_sidebar( 'flashseo-sidebar' ) ) : ?>
-		<?php dynamic_sidebar( 'flashseo-sidebar' ); ?>
+	<?php if ( ! empty( $flash_seo_opts['show_extra_widgets'] ) && is_active_sidebar( 'flash-seo-sidebar' ) ) : ?>
+		<?php dynamic_sidebar( 'flash-seo-sidebar' ); ?>
 	<?php endif; ?>
 </aside>

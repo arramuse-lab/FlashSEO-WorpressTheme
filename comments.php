@@ -12,15 +12,15 @@ if ( post_password_required() ) {
 	return;
 }
 ?>
-<section id="comments" class="wp-seo-comments wp-seo-glass" aria-label="<?php esc_attr_e( 'Comments', 'flashseo' ); ?>">
+<section id="comments" class="wp-seo-comments wp-seo-glass" aria-label="<?php esc_attr_e( 'Comments', 'flash-seo' ); ?>">
 	<?php if ( have_comments() ) : ?>
 		<h2 class="wp-seo-comments-title">
 			<?php
-			$flashseo_comment_count = (int) get_comments_number();
+			$flash_seo_comment_count = (int) get_comments_number();
 			printf(
 				/* translators: 1: Comment count, 2: Post title. */
-				esc_html( _n( '%1$s Comment on “%2$s”', '%1$s Comments on “%2$s”', $flashseo_comment_count, 'flashseo' ) ),
-				esc_html( number_format_i18n( $flashseo_comment_count ) ),
+				esc_html( _n( '%1$s Comment on “%2$s”', '%1$s Comments on “%2$s”', $flash_seo_comment_count, 'flash-seo' ) ),
+				esc_html( number_format_i18n( $flash_seo_comment_count ) ),
 				esc_html( get_the_title() )
 			);
 			?>
@@ -41,15 +41,15 @@ if ( post_password_required() ) {
 		<?php
 		the_comments_pagination(
 			array(
-				'prev_text' => __( 'Older Comments', 'flashseo' ),
-				'next_text' => __( 'Newer Comments', 'flashseo' ),
+				'prev_text' => __( 'Older Comments', 'flash-seo' ),
+				'next_text' => __( 'Newer Comments', 'flash-seo' ),
 			)
 		);
 		?>
 	<?php endif; ?>
 
 	<?php if ( ! comments_open() && get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) : ?>
-		<p class="wp-seo-comments-closed"><?php esc_html_e( 'Comments are closed.', 'flashseo' ); ?></p>
+		<p class="wp-seo-comments-closed"><?php esc_html_e( 'Comments are closed.', 'flash-seo' ); ?></p>
 	<?php endif; ?>
 
 	<?php

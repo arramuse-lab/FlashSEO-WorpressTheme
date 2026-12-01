@@ -1,0 +1,620 @@
+# Copyright (C) 2026 Komara
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Flash SEO 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: flash-seo\n"
+
+#: 404.php:17
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:18
+msgid "The page you requested may have been moved, removed or never existed. Try searching below or return to the homepage."
+msgstr ""
+
+#: 404.php:23
+msgid "Back to Home"
+msgstr ""
+
+#: archive.php:44
+#: index.php:59
+#: search.php:54
+msgid "Previous"
+msgstr ""
+
+#: archive.php:45
+#: index.php:60
+#: search.php:55
+msgid "Next"
+msgstr ""
+
+#: archive.php:46
+msgid "Archive navigation"
+msgstr ""
+
+#: archive.php:53
+msgid "Nothing found in this archive"
+msgstr ""
+
+#: archive.php:54
+msgid "Try searching or browsing another category."
+msgstr ""
+
+#: comments.php:15
+msgid "Comments"
+msgstr ""
+
+#: comments.php:22
+msgid "%1$s Comment on “%2$s”"
+msgid_plural "%1$s Comments on “%2$s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:44
+msgid "Older Comments"
+msgstr ""
+
+#: comments.php:45
+msgid "Newer Comments"
+msgstr ""
+
+#: comments.php:52
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:57
+msgid "Footer Social Links"
+msgstr ""
+
+#: footer.php:61
+#: sidebar.php:114
+msgid "Categories"
+msgstr ""
+
+#: footer.php:67
+#: sidebar.php:119
+msgid "%d posts"
+msgstr ""
+
+#: footer.php:75
+msgid "Recent Posts"
+msgstr ""
+
+#: footer.php:109
+msgid "Popular Topics"
+msgstr ""
+
+#: footer.php:124
+msgid "Quick Links"
+msgstr ""
+
+#: footer.php:126
+#: inc/breadcrumbs.php:23
+#: inc/setup.php:337
+msgid "Home"
+msgstr ""
+
+#: footer.php:144
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: footer.php:152
+msgid "Footer Navigation"
+msgstr ""
+
+#: footer.php:169
+msgid "Powered by %s"
+msgstr ""
+
+#: footer.php:170
+msgid "https://wordpress.org"
+msgstr ""
+
+#: header.php:25
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:42
+#: inc/setup.php:55
+msgid "Primary Navigation"
+msgstr ""
+
+#: header.php:57
+msgid "Social Profiles"
+msgstr ""
+
+#: header.php:61
+msgid "Toggle search form"
+msgstr ""
+
+#: header.php:76
+msgid "Toggle navigation menu"
+msgstr ""
+
+#: inc/admin-notice.php:160
+msgid "Thank you for activating Flash SEO!"
+msgstr ""
+
+#: inc/admin-notice.php:171
+#: inc/settings.php:506
+#: inc/settings.php:708
+msgid "Activate Flash SEO Companion"
+msgstr ""
+
+#: inc/admin-notice.php:175
+msgid "Install Flash SEO Companion"
+msgstr ""
+
+#: inc/admin-notice.php:178
+#: inc/settings.php:717
+msgid "Upload Companion ZIP"
+msgstr ""
+
+#: inc/admin-notice.php:183
+msgid "Theme Settings"
+msgstr ""
+
+#: inc/admin-notice.php:187
+msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/admin-notice.php:192
+msgid "Or install a compatible popular SEO plugin from WordPress.org:"
+msgstr ""
+
+#: inc/breadcrumbs.php:121
+msgid "Search: %s"
+msgstr ""
+
+#: inc/settings.php:45
+msgid "Subscribe"
+msgstr ""
+
+#: inc/settings.php:49
+msgid "Editorial Team"
+msgstr ""
+
+#: inc/settings.php:52
+msgid "Weekly Digest"
+msgstr ""
+
+#: inc/settings.php:53
+msgid "Curated editorial notes, practical guides and fresh articles delivered directly to your inbox."
+msgstr ""
+
+#: inc/settings.php:54
+msgid "Join Newsletter"
+msgstr ""
+
+#: inc/settings.php:75
+msgid "Liquid Glass (iOS Clear)"
+msgstr ""
+
+#: inc/settings.php:76
+msgid "Crystal-clear transparent glass lenses, borderless 5px corners and smooth ambient light."
+msgstr ""
+
+#: inc/settings.php:91
+msgid "Default (White)"
+msgstr ""
+
+#: inc/settings.php:92
+msgid "Clean white editorial canvas with crisp cards and soft corners."
+msgstr ""
+
+#: inc/settings.php:107
+msgid "Flat Box"
+msgstr ""
+
+#: inc/settings.php:108
+msgid "Sharp 0px boxy geometry, flat opaque surfaces, hairline borders and zero blur."
+msgstr ""
+
+#: inc/settings.php:123
+msgid "Midnight Glass"
+msgstr ""
+
+#: inc/settings.php:124
+msgid "Smoked dark obsidian translucent liquid glass with crisp specular rim."
+msgstr ""
+
+#: inc/settings.php:316
+#: inc/settings.php:317
+msgid "Flash SEO Settings"
+msgstr ""
+
+#: inc/settings.php:374
+msgid "Select Author Avatar"
+msgstr ""
+
+#: inc/settings.php:375
+msgid "Use as Avatar"
+msgstr ""
+
+#: inc/settings.php:485
+msgid "Flash SEO Theme Settings"
+msgstr ""
+
+#: inc/settings.php:486
+msgid "Customise design style (Liquid Glass, Default White, Flat Box, Midnight Glass), sidebar position, border mode, corner radius, colour palette, and layout sections."
+msgstr ""
+
+#: inc/settings.php:490
+msgid "Flash SEO Companion: Active"
+msgstr ""
+
+#: inc/settings.php:492
+msgid "Companion SEO Settings"
+msgstr ""
+
+#: inc/settings.php:499
+msgid "SEO Plugin Active: %s"
+msgstr ""
+
+#: inc/settings.php:518
+msgid "1. Design Style & Liquid Glass"
+msgstr ""
+
+#: inc/settings.php:519
+msgid "Pick a starting preset below — it updates the sliders and colour pickers immediately, and you can still fine-tune any control manually."
+msgstr ""
+
+#: inc/settings.php:521
+msgid "Design Preset"
+msgstr ""
+
+#: inc/settings.php:534
+msgid "Sidebar Position"
+msgstr ""
+
+#: inc/settings.php:537
+msgid "Right Sidebar"
+msgstr ""
+
+#: inc/settings.php:538
+msgid "Left Sidebar"
+msgstr ""
+
+#: inc/settings.php:539
+msgid "No Sidebar (Full Width)"
+msgstr ""
+
+#: inc/settings.php:544
+msgid "Card & Panel Borders"
+msgstr ""
+
+#: inc/settings.php:547
+msgid "With Border"
+msgstr ""
+
+#: inc/settings.php:548
+msgid "Non-Border (Borderless)"
+msgstr ""
+
+#: inc/settings.php:550
+msgid "Choose Non-Border to remove outer borders from cards, sidebar panels, header, footer, inputs and thumbnails."
+msgstr ""
+
+#: inc/settings.php:554
+msgid "Background Lighting"
+msgstr ""
+
+#: inc/settings.php:558
+msgid "Show smooth ambient light glow behind Liquid Glass (clean seamless background, no boxed or grid lines)"
+msgstr ""
+
+#: inc/settings.php:563
+msgid "Box Corner Radius"
+msgstr ""
+
+#: inc/settings.php:567
+msgid "Default 5px for clean Liquid Glass corners, 0px for Flat Box, or up to 24px for softer cards."
+msgstr ""
+
+#: inc/settings.php:571
+msgid "Liquid Glass Opacity"
+msgstr ""
+
+#: inc/settings.php:575
+msgid "Lower values (12%–24%) create clearer, more transparent liquid glass lenses."
+msgstr ""
+
+#: inc/settings.php:579
+msgid "Glass Backdrop Blur"
+msgstr ""
+
+#: inc/settings.php:589
+msgid "2. Colour Palette"
+msgstr ""
+
+#: inc/settings.php:593
+msgid "Canvas Background"
+msgstr ""
+
+#: inc/settings.php:594
+msgid "Glass / Card Tint"
+msgstr ""
+
+#: inc/settings.php:595
+msgid "Accent Colour"
+msgstr ""
+
+#: inc/settings.php:596
+msgid "Accent Hover"
+msgstr ""
+
+#: inc/settings.php:597
+msgid "Heading Text"
+msgstr ""
+
+#: inc/settings.php:598
+msgid "Body Text"
+msgstr ""
+
+#: inc/settings.php:599
+msgid "Muted / Meta Text"
+msgstr ""
+
+#: inc/settings.php:612
+msgid "3. Header, Sidebar & Footer Layout"
+msgstr ""
+
+#: inc/settings.php:615
+msgid "Header Controls"
+msgstr ""
+
+#: inc/settings.php:617
+msgid "Show expandable Search button"
+msgstr ""
+
+#: inc/settings.php:618
+msgid "Show Subscribe / CTA button"
+msgstr ""
+
+#: inc/settings.php:620
+#: inc/settings.php:665
+msgid "Button Label"
+msgstr ""
+
+#: inc/settings.php:626
+#: inc/setup.php:56
+msgid "Social Links Menu"
+msgstr ""
+
+#: inc/settings.php:633
+msgid "Assign custom links to the <strong>Social Links Menu</strong> location under <a href=\"%s\">Appearance &rarr; Menus</a> to display auto-detected social icons in the header, author card and footer."
+msgstr ""
+
+#: inc/settings.php:646
+msgid "Sidebar Author Card"
+msgstr ""
+
+#: inc/settings.php:648
+msgid "Display Author Card on index & archive sidebars"
+msgstr ""
+
+#: inc/settings.php:650
+msgid "Author Name (defaults to Site Name)"
+msgstr ""
+
+#: inc/settings.php:651
+msgid "Role / Title"
+msgstr ""
+
+#: inc/settings.php:654
+msgid "Avatar URL (leave empty for theme default)"
+msgstr ""
+
+#: inc/settings.php:655
+msgid "Choose Image"
+msgstr ""
+
+#: inc/settings.php:660
+msgid "Sidebar Newsletter Card"
+msgstr ""
+
+#: inc/settings.php:662
+msgid "Show Newsletter CTA card"
+msgstr ""
+
+#: inc/settings.php:664
+msgid "Heading"
+msgstr ""
+
+#: inc/settings.php:672
+msgid "More Stories & Footer"
+msgstr ""
+
+#: inc/settings.php:674
+msgid "Show 4-column More Stories showcase above footer"
+msgstr ""
+
+#: inc/settings.php:675
+msgid "Append Appearance -> Widgets (Main Sidebar) below built-in sidebar sections"
+msgstr ""
+
+#: inc/settings.php:676
+msgid "Short site summary for footer (defaults to Site Tagline)"
+msgstr ""
+
+#: inc/settings.php:677
+msgid "Optional custom copyright line (leave blank for automatic © Year Site Name)"
+msgstr ""
+
+#: inc/settings.php:684
+msgid "4. Core Web Vitals Preloading & SEO Plugin Compatibility"
+msgstr ""
+
+#: inc/settings.php:687
+msgid "Asset Preloading"
+msgstr ""
+
+#: inc/settings.php:689
+msgid "Preload local WOFF2 fonts (0 external font requests, 0 CLS)"
+msgstr ""
+
+#: inc/settings.php:690
+msgid "Preload above-the-fold LCP featured image with fetchpriority=\"high\""
+msgstr ""
+
+#: inc/settings.php:694
+msgid "Companion & SEO Plugins"
+msgstr ""
+
+#: inc/settings.php:697
+msgid "Following WordPress.org theme guidelines, Technical SEO (Meta Descriptions, Canonicals, Schema.org @graph, WooCommerce MerchantReturnPolicy, and /llms.txt) lives in the optional Flash SEO Companion plugin or your preferred WordPress.org SEO plugin."
+msgstr ""
+
+#: inc/settings.php:702
+msgid "Manage Flash SEO Companion Settings"
+msgstr ""
+
+#: inc/settings.php:714
+msgid "Search Flash SEO Companion"
+msgstr ""
+
+#: inc/settings.php:724
+msgid "Compatible WordPress.org SEO plugins:"
+msgstr ""
+
+#: inc/settings.php:754
+msgid "Save Flash SEO Settings"
+msgstr ""
+
+#: inc/setup.php:57
+msgid "Footer Links"
+msgstr ""
+
+#: inc/setup.php:77
+msgid "Main Sidebar"
+msgstr ""
+
+#: inc/setup.php:79
+msgid "Optional extra widgets rendered inside the sidebar when enabled in Flash SEO Settings."
+msgstr ""
+
+#: inc/setup.php:161
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/setup.php:294
+#: sidebar.php:129
+msgid "Social Links"
+msgstr ""
+
+#: index.php:27
+msgid "%1$s — Page %2$d"
+msgstr ""
+
+#: index.php:61
+msgid "Posts navigation"
+msgstr ""
+
+#: index.php:68
+msgid "No posts published yet"
+msgstr ""
+
+#: index.php:69
+msgid "Publish your first article to populate this feed."
+msgstr ""
+
+#: page.php:46
+#: single.php:106
+msgid "Page navigation"
+msgstr ""
+
+#: search.php:21
+msgid "Search results for: “%s”"
+msgstr ""
+
+#: search.php:56
+msgid "Search results navigation"
+msgstr ""
+
+#: search.php:63
+msgid "No matching articles found"
+msgstr ""
+
+#: search.php:64
+msgid "Try another keyword or explore the latest stories in the sidebar."
+msgstr ""
+
+#: searchform.php:19
+msgid "Search published articles, tutorials and guides on this website by keyword."
+msgstr ""
+
+#: searchform.php:22
+msgid "Search articles"
+msgstr ""
+
+#: searchform.php:30
+msgid "Search articles…"
+msgstr ""
+
+#: searchform.php:34
+msgid "Search"
+msgstr ""
+
+#: sidebar.php:41
+msgid "Sidebar"
+msgstr ""
+
+#: sidebar.php:43
+msgid "About the Editor"
+msgstr ""
+
+#: sidebar.php:59
+msgid "Editor Social Links"
+msgstr ""
+
+#: sidebar.php:67
+msgid "Latest Posts"
+msgstr ""
+
+#: sidebar.php:128
+msgid "Connect"
+msgstr ""
+
+#: single.php:75
+msgid "No comments"
+msgstr ""
+
+#: single.php:76
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: single.php:115
+msgid "Tags:"
+msgstr ""
+
+#: single.php:127
+msgid "Previous Article"
+msgstr ""
+
+#: single.php:128
+msgid "Next Article"
+msgstr ""
+
+#: single.php:129
+msgid "Post navigation"
+msgstr ""
+
+#: template-parts/breadcrumbs.php:21
+msgid "Breadcrumb"
+msgstr ""
+
+#: template-parts/more-stories.php:30
+msgid "More Stories"
+msgstr ""
+
+#: template-parts/post-card.php:37
+msgid "Featured"
+msgstr ""
