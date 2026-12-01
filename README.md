@@ -10,7 +10,17 @@
 
 > **Interactive Live Preview:** https://arramuse-lab.github.io/FlashSEO-WorpressTheme/ — Try Liquid Glass, Default White, Flat Box, Midnight Glass, Right/Left/No Sidebar, Non-Border mode, Corner Radius, Glass Opacity, Blur & Accent Colours directly in your browser.
 
-[![Flash SEO WordPress Theme Preview](assets/images/readme-preview.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
+[![Flash SEO — Liquid Glass Non-Border 5px Default](assets/images/readme-home.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
+
+### Screenshots
+
+**Single Post & Threaded Comments (Non-Border Liquid Glass)**
+
+[![Flash SEO Single Post & Comments](assets/images/readme-single.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
+
+**WordPress Dashboard Settings (`Appearance → Flash SEO Settings`)**
+
+[![Flash SEO WordPress Dashboard Settings](assets/images/readme-dashboard.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
 
 ---
 
