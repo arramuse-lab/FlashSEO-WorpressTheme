@@ -10,7 +10,7 @@
 
 > **Interactive Live Preview:** https://arramuse-lab.github.io/FlashSEO-WorpressTheme/ — Try Liquid Glass, Default White, Flat Box, Midnight Glass, Right/Left/No Sidebar, Non-Border mode, Corner Radius, Glass Opacity, Blur & Accent Colours directly in your browser.
 
-[![Flash SEO WordPress Theme Preview](screenshot.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
+[![Flash SEO WordPress Theme Preview](assets/images/readme-preview.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
 
 ---
 
@@ -20,15 +20,15 @@
 Configure every visual detail directly from **Appearance → Flash SEO Settings** — no code or page builder required:
 
 - **4 Built-in 1-Click Design Presets:**
-  - **Liquid Glass (iOS Clear)** *(Default)* — Crystal-clear translucent lenses (`18%` opacity, `18px` backdrop blur, `14px` proportional corners) over a clean seamless ambient background with **zero boxed or grid lines**.
+  - **Liquid Glass (iOS Clear)** *(Default)* — Crystal-clear translucent lenses (`18%` opacity, `18px` backdrop blur, **Non-Border** mode, **`5px`** corner radius) over a clean seamless ambient background with **zero boxed or grid lines**.
   - **Default (White)** — Crisp white editorial layout with clean card contrast.
   - **Flat Box** — Sharp `0px` boxy geometry with opaque surfaces and zero blur.
   - **Midnight Glass** — Dark obsidian translucent glass with subtle specular highlights.
 - **Flexible Layout Controls:**
   - **Sidebar Position:** Right Sidebar, Left Sidebar, or No Sidebar (Full Width).
-  - **Card & Panel Borders:** Switch effortlessly between **With Border** and **Non-Border (Borderless)** mode across cards, sidebar panels, header, footer, inputs, and thumbnails.
+  - **Card & Panel Borders:** Defaults to **Non-Border (Borderless)** and can be switched anytime to **With Border** across cards, sidebar panels, header, footer, inputs, and thumbnails.
   - **Background Lighting:** Optional smooth ambient light glow behind Liquid Glass (completely free of grid or boxed lines).
-  - **Live Sliders:** Box Corner Radius (`0–24px`), Liquid Glass Opacity (`5–100%`), and Backdrop Blur (`0–32px`).
+  - **Live Sliders:** Box Corner Radius (`0–24px`, default `5px`), Liquid Glass Opacity (`5–100%`, default `18%`), and Backdrop Blur (`0–32px`, default `18px`).
 - **Full Colour Palette Pickers:** Canvas background, Glass/Card tint, Accent, Accent hover, Heading text, Body text, and Muted text.
 - **Editorial Modules:** Customisable Header Search & CTA button, Sidebar Author Card (with WordPress Media Uploader), Social links, Newsletter card, 4-column More Stories showcase, and Footer copy.
 

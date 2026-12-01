@@ -15,10 +15,10 @@ Flash SEO is engineered from the ground up with clean `wp-seo-*` semantic HTML5 
 
 Key features:
 * WP Dashboard Theme Settings (Appearance -> Flash SEO Settings):
-  - 1-click Design Presets: Liquid Glass (iOS Clear), Default (White), Flat Box (0px sharp boxes) and Midnight Glass on a clean seamless background (no boxed or grid lines).
+  - 1-click Design Presets: Liquid Glass (iOS Clear — default Non-Border with 5px corner radius), Default (White), Flat Box (0px sharp boxes) and Midnight Glass on a clean seamless background (no boxed or grid lines).
   - Sidebar Position: Right Sidebar, Left Sidebar or No Sidebar (Full Width).
-  - Card & Panel Borders: Switch between With Border and Non-Border (Borderless) mode across cards, sidebar panels, header, footer, inputs and thumbnails.
-  - Real-time sliders for Box Corner Radius (0–24px, default 14px), Liquid Glass Opacity (5–100%, default 18%) and Backdrop Blur (0–32px).
+  - Card & Panel Borders: Defaults to Non-Border (Borderless) and switchable to With Border across cards, sidebar panels, header, footer, inputs and thumbnails.
+  - Real-time sliders for Box Corner Radius (0–24px, default 5px), Liquid Glass Opacity (5–100%, default 18%) and Backdrop Blur (0–32px, default 18px).
   - Full Colour Pickers for Canvas, Glass/Card Tint, Accent, Accent Hover, Heading, Body and Muted text.
   - Customisable Header controls, Sidebar Author card (with WP Media Uploader), Social links, Newsletter card, More Stories showcase and Footer text.
 * High PageSpeed, GTmetrix & Core Web Vitals Optimisations:

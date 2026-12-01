@@ -137,13 +137,29 @@ $flashseo_footer_tags = get_tags(
 		</div>
 
 		<div class="wp-seo-footer-col">
-			<h2 class="wp-seo-section-title"><?php esc_html_e( 'Popular Topics', 'flashseo' ); ?></h2>
 			<?php if ( ! empty( $flashseo_footer_tags ) && ! is_wp_error( $flashseo_footer_tags ) ) : ?>
+				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Popular Topics', 'flashseo' ); ?></h2>
 				<div class="wp-seo-tag-cloud">
 					<?php foreach ( $flashseo_footer_tags as $tag ) : ?>
 						<a class="wp-seo-tag-pill" href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>"><?php echo esc_html( $tag->name ); ?></a>
 					<?php endforeach; ?>
 				</div>
+			<?php else : ?>
+				<?php
+				$flashseo_footer_pages = get_pages(
+					array(
+						'number'      => 6,
+						'sort_column' => 'menu_order,post_title',
+					)
+				);
+				?>
+				<h2 class="wp-seo-section-title"><?php esc_html_e( 'Quick Links', 'flashseo' ); ?></h2>
+				<ul class="wp-seo-cat-list">
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'flashseo' ); ?></a></li>
+					<?php foreach ( $flashseo_footer_pages as $footer_page ) : ?>
+						<li><a href="<?php echo esc_url( get_permalink( $footer_page->ID ) ); ?>"><?php echo esc_html( $footer_page->post_title ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
 			<?php endif; ?>
 		</div>
 	</div>

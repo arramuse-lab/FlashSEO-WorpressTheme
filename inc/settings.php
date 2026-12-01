@@ -23,12 +23,12 @@ defined( 'ABSPATH' ) || exit;
  */
 function flashseo_default_options() {
 	return array(
-		// Design & Liquid Glass.
+		// Design & Liquid Glass (Default: Crystal-Clear Liquid Glass, Non-Border, 5px radius).
 		'design_preset'       => 'liquid-glass',
 		'sidebar_position'    => 'right',
-		'borderless'          => 0,
+		'borderless'          => 1,
 		'ambient_glow'        => 1,
-		'box_radius'          => 14,
+		'box_radius'          => 5,
 		'glass_opacity'       => 18,
 		'glass_blur'          => 18,
 
@@ -92,11 +92,11 @@ function flashseo_get_design_presets() {
 	return array(
 		'liquid-glass'   => array(
 			'label'              => __( 'Liquid Glass (iOS Clear)', 'flashseo' ),
-			'desc'               => __( 'Crystal-clear transparent glass lenses with specular edges and smooth ambient light.', 'flashseo' ),
-			'box_radius'         => 14,
+			'desc'               => __( 'Crystal-clear transparent glass lenses, borderless 5px corners and smooth ambient light.', 'flashseo' ),
+			'box_radius'         => 5,
 			'glass_opacity'      => 18,
 			'glass_blur'         => 18,
-			'borderless'         => 0,
+			'borderless'         => 1,
 			'ambient_glow'       => 1,
 			'color_canvas'       => '#edf0f5',
 			'color_surface'      => '#ffffff',
@@ -206,9 +206,9 @@ function flashseo_build_dynamic_css() {
 	$borderless    = ! empty( $opts['borderless'] );
 
 	$radius        = max( 0, min( 24, (int) $opts['box_radius'] ) );
-	$media_radius  = $is_flat ? 0 : max( 0, $radius - 4 );
-	$thumb_radius  = $is_flat ? 0 : max( 0, min( 10, $radius - 4 ) );
-	$ctrl_radius   = $is_flat ? 0 : max( 0, min( 12, $radius - 2 ) );
+	$media_radius  = $is_flat ? 0 : max( 0, (int) round( $radius * 0.8 ) );
+	$thumb_radius  = $is_flat ? 0 : min( 10, max( 0, (int) round( $radius * 0.8 ) ) );
+	$ctrl_radius   = $is_flat ? 0 : min( 12, max( 0, (int) round( $radius * 0.85 ) ) );
 	$blur          = $is_glass ? max( 0, min( 32, (int) $opts['glass_blur'] ) ) : 0;
 	$opacity_pct   = max( 5, min( 100, (int) $opts['glass_opacity'] ) );
 	$alpha         = $is_glass ? round( $opacity_pct / 100, 3 ) : 1;
@@ -497,7 +497,9 @@ function flashseo_sanitize_options( $input ) {
 	);
 	foreach ( $urls as $key ) {
 		$raw           = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
-		$clean[ $key ] = ( '#' === $raw ) ? '#' : esc_url_raw( $raw );
+		$clean[ $key ] = ( '' !== $raw && '#' === $raw[0] )
+			? '#' . preg_replace( '/[^A-Za-z0-9_-]/', '', substr( $raw, 1 ) )
+			: esc_url_raw( $raw );
 	}
 
 	$country                    = isset( $input['wc_return_country'] ) ? strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) $input['wc_return_country'] ) ) : '';
@@ -595,7 +597,7 @@ function flashseo_render_settings_page() {
 						<td>
 							<input type="range" id="wp_seo_box_radius" name="flashseo_options[box_radius]" min="0" max="24" step="1" value="<?php echo esc_attr( (string) $opts['box_radius'] ); ?>" class="wp-seo-range" data-unit="px" />
 							<output for="wp_seo_box_radius" class="wp-seo-range-val"><?php echo esc_html( (string) $opts['box_radius'] ); ?>px</output>
-							<p class="description"><?php esc_html_e( 'Recommended 12–16px for iOS Liquid Glass, or 0px for Flat Box.', 'flashseo' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Default 5px for clean Liquid Glass corners, 0px for Flat Box, or up to 24px for softer cards.', 'flashseo' ); ?></p>
 						</td>
 					</tr>
 					<tr>

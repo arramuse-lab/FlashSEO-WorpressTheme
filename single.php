@@ -38,24 +38,31 @@ get_header();
 
 						<div class="wp-seo-meta wp-seo-article-meta">
 							<div class="wp-seo-meta-group">
-								<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flashseo_author_id ) ); ?>">
-									<?php
-									echo get_avatar(
-										$flashseo_author_id,
-										38,
-										'',
-										'',
-										array(
-											'class'      => 'wp-seo-meta-avatar',
-											'extra_attr' => 'loading="lazy" decoding="async" aria-hidden="true"',
-										)
-									);
+								<?php
+								$flashseo_author_name = $flashseo_author_id > 0 ? get_the_author_meta( 'display_name', $flashseo_author_id ) : '';
+								if ( $flashseo_author_id > 0 && '' !== $flashseo_author_name ) :
 									?>
-									<span class="wp-seo-author-stack">
-										<strong><?php the_author(); ?></strong>
-										<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
-									</span>
-								</a>
+									<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $flashseo_author_id ) ); ?>">
+										<?php
+										echo get_avatar(
+											$flashseo_author_id,
+											38,
+											'',
+											'',
+											array(
+												'class'      => 'wp-seo-meta-avatar',
+												'extra_attr' => 'loading="lazy" decoding="async" aria-hidden="true"',
+											)
+										);
+										?>
+										<span class="wp-seo-author-stack">
+											<strong><?php echo esc_html( $flashseo_author_name ); ?></strong>
+											<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
+										</span>
+									</a>
+								<?php else : ?>
+									<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
+								<?php endif; ?>
 							</div>
 							<div class="wp-seo-meta-group">
 								<span class="wp-seo-read-time"><?php echo esc_html( flashseo_reading_time() ); ?></span>

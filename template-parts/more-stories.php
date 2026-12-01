@@ -54,21 +54,26 @@ if ( empty( $flashseo_stories ) ) {
 							<a href="<?php echo esc_url( get_permalink( $story->ID ) ); ?>"><?php echo esc_html( get_the_title( $story->ID ) ); ?></a>
 						</h3>
 						<div class="wp-seo-meta">
-							<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $story_author_id ) ); ?>">
-								<?php
-								echo get_avatar(
-									$story_author_id,
-									26,
-									'',
-									'',
-									array(
-										'class'      => 'wp-seo-meta-avatar',
-										'extra_attr' => 'loading="lazy" decoding="async" aria-hidden="true"',
-									)
-								);
+							<?php
+							$story_author_name = $story_author_id > 0 ? get_the_author_meta( 'display_name', $story_author_id ) : '';
+							if ( $story_author_id > 0 && '' !== $story_author_name ) :
 								?>
-								<span><?php echo esc_html( get_the_author_meta( 'display_name', $story_author_id ) ); ?></span>
-							</a>
+								<a class="wp-seo-meta-author" href="<?php echo esc_url( get_author_posts_url( $story_author_id ) ); ?>">
+									<?php
+									echo get_avatar(
+										$story_author_id,
+										26,
+										'',
+										'',
+										array(
+											'class'      => 'wp-seo-meta-avatar',
+											'extra_attr' => 'loading="lazy" decoding="async" aria-hidden="true"',
+										)
+									);
+									?>
+									<span><?php echo esc_html( $story_author_name ); ?></span>
+								</a>
+							<?php endif; ?>
 							<time class="wp-seo-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C, $story->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $story->ID ) ); ?></time>
 						</div>
 					</div>

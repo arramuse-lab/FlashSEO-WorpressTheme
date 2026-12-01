@@ -830,19 +830,26 @@ function flashseo_output_schema_graph() {
 		if ( is_singular( 'post' ) ) {
 			$post = get_queried_object();
 			if ( $post instanceof WP_Post ) {
-				$author_id  = (int) $post->post_author;
-				$author_url = get_author_posts_url( $author_id );
-				$person_id  = $author_url . '#person';
+				$author_id   = (int) $post->post_author;
+				$author_name = $author_id > 0 ? trim( (string) get_the_author_meta( 'display_name', $author_id ) ) : '';
+				$has_author  = ( $author_id > 0 && '' !== $author_name );
+				$person      = null;
+				$author_ref  = array( '@id' => $org_id );
 
-				$person = array(
-					'@type' => 'Person',
-					'@id'   => $person_id,
-					'name'  => get_the_author_meta( 'display_name', $author_id ),
-					'url'   => $author_url,
-				);
-				$bio    = flashseo_trim_meta_text( (string) get_the_author_meta( 'description', $author_id ), 240 );
-				if ( '' !== $bio ) {
-					$person['description'] = $bio;
+				if ( $has_author ) {
+					$author_url = get_author_posts_url( $author_id );
+					$person_id  = $author_url . '#person';
+					$author_ref = array( '@id' => $person_id );
+					$person     = array(
+						'@type' => 'Person',
+						'@id'   => $person_id,
+						'name'  => $author_name,
+						'url'   => $author_url,
+					);
+					$bio        = flashseo_trim_meta_text( (string) get_the_author_meta( 'description', $author_id ), 240 );
+					if ( '' !== $bio ) {
+						$person['description'] = $bio;
+					}
 				}
 
 				$article = array(
@@ -854,7 +861,7 @@ function flashseo_output_schema_graph() {
 					'url'              => $page_url,
 					'datePublished'    => get_the_date( DATE_W3C, $post ),
 					'dateModified'     => get_the_modified_date( DATE_W3C, $post ),
-					'author'           => array( '@id' => $person_id ),
+					'author'           => $author_ref,
 					'publisher'        => array( '@id' => $org_id ),
 					'inLanguage'       => $language,
 				);
@@ -883,7 +890,9 @@ function flashseo_output_schema_graph() {
 				}
 
 				$graph[] = $article;
-				$graph[] = $person;
+				if ( is_array( $person ) ) {
+					$graph[] = $person;
+				}
 			}
 		} elseif ( is_author() ) {
 			$author_id  = get_queried_object_id();

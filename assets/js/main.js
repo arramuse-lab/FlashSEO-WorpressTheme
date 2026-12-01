@@ -48,6 +48,9 @@
 		if (searchPopover && !searchPopover.hidden && !searchPopover.contains(event.target) && !searchToggle.contains(event.target)) {
 			setSearch(false);
 		}
+		if (nav && nav.classList.contains('is-open') && !nav.contains(event.target) && menuToggle && !menuToggle.contains(event.target)) {
+			setMenu(false);
+		}
 	});
 
 	document.addEventListener('keydown', function (event) {

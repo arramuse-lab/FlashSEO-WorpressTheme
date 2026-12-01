@@ -43,6 +43,9 @@
 
 		$('.wp-seo-upload-btn').on('click', function (e) {
 			e.preventDefault();
+			if (!window.wp || !window.wp.media) {
+				return;
+			}
 			var targetSelector = $(this).data('target');
 			var frame = wp.media({
 				title: (window.flashSeoAdmin && window.flashSeoAdmin.mediaTitle) || 'Select Image',

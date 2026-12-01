@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $flashseo_opts    = flashseo_get_options();
-$flashseo_is_home = is_home() && ! is_paged();
+$flashseo_is_home = is_front_page() && is_home() && ! is_paged();
 $flashseo_socials = array(
 	'facebook'  => array(
 		'label' => __( 'Facebook', 'flashseo' ),

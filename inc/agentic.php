@@ -54,8 +54,11 @@ add_action( 'parse_request', 'flashseo_serve_llms_txt', 1 );
  * @return string
  */
 function flashseo_generate_llms_txt_content() {
-	$site_name = wp_strip_all_tags( get_bloginfo( 'name' ) );
-	$site_desc = wp_strip_all_tags( get_bloginfo( 'description' ) );
+	$decode    = static function ( $text ) {
+		return trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
+	};
+	$site_name = $decode( get_bloginfo( 'name' ) );
+	$site_desc = $decode( get_bloginfo( 'description' ) );
 	$lines     = array(
 		'# ' . $site_name,
 		'',
@@ -82,7 +85,7 @@ function flashseo_generate_llms_txt_content() {
 			$summary = function_exists( 'flashseo_trim_meta_text' )
 				? flashseo_trim_meta_text( ! empty( $page->post_excerpt ) ? $page->post_excerpt : $page->post_content, 120 )
 				: '';
-			$line    = '- [' . wp_strip_all_tags( $page->post_title ) . '](' . esc_url_raw( get_permalink( $page->ID ) ) . ')';
+			$line    = '- [' . $decode( $page->post_title ) . '](' . esc_url_raw( get_permalink( $page->ID ) ) . ')';
 			if ( '' !== $summary ) {
 				$line .= ': ' . $summary;
 			}
@@ -104,9 +107,9 @@ function flashseo_generate_llms_txt_content() {
 		foreach ( $categories as $cat ) {
 			$link = get_category_link( $cat->term_id );
 			if ( ! is_wp_error( $link ) ) {
-				$line = '- [' . $cat->name . '](' . esc_url_raw( $link ) . ')';
+				$line = '- [' . $decode( $cat->name ) . '](' . esc_url_raw( $link ) . ')';
 				if ( ! empty( $cat->description ) ) {
-					$line .= ': ' . wp_strip_all_tags( $cat->description );
+					$line .= ': ' . $decode( $cat->description );
 				}
 				$lines[] = $line;
 			}
@@ -127,7 +130,7 @@ function flashseo_generate_llms_txt_content() {
 			$summary = function_exists( 'flashseo_trim_meta_text' )
 				? flashseo_trim_meta_text( ! empty( $post->post_excerpt ) ? $post->post_excerpt : $post->post_content, 130 )
 				: '';
-			$line    = '- [' . wp_strip_all_tags( $post->post_title ) . '](' . esc_url_raw( get_permalink( $post->ID ) ) . ')';
+			$line    = '- [' . $decode( $post->post_title ) . '](' . esc_url_raw( get_permalink( $post->ID ) ) . ')';
 			if ( '' !== $summary ) {
 				$line .= ': ' . $summary;
 			}
