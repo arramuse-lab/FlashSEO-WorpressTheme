@@ -1503,6 +1503,13 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	margin: 0;
 }
 
+.wp-seo-footer-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+}
+
 .wp-seo-footer-links {
 	display: flex;
 	flex-wrap: wrap;
@@ -1510,6 +1517,16 @@ body.wp-seo-sidebar-none .wp-seo-layout {
 	list-style: none;
 	margin: 0;
 	padding: 0;
+}
+
+.wp-seo-footer-credit a {
+	color: var(--wp-seo-heading, #0f172a);
+	font-weight: 600;
+}
+
+.wp-seo-footer-credit a:hover,
+.wp-seo-footer-credit a:focus {
+	color: var(--wp-seo-accent, #007aff);
 }
 
 /* Responsive */

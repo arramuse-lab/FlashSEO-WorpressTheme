@@ -148,30 +148,31 @@ $flash_seo_footer_tags = get_tags(
 				}
 				?>
 			</p>
-			<?php if ( has_nav_menu( 'footer' ) ) : ?>
-				<nav class="wp-seo-footer-nav" aria-label="<?php esc_attr_e( 'Footer Navigation', 'flash-seo' ); ?>">
-					<?php
-					wp_nav_menu(
-						array(
-							'theme_location' => 'footer',
-							'container'      => false,
-							'menu_class'     => 'wp-seo-footer-links',
-							'depth'          => 1,
-						)
-					);
-					?>
-				</nav>
-			<?php else : ?>
-				<p>
+			<div class="wp-seo-footer-meta">
+				<?php if ( has_nav_menu( 'footer' ) ) : ?>
+					<nav class="wp-seo-footer-nav" aria-label="<?php esc_attr_e( 'Footer Navigation', 'flash-seo' ); ?>">
+						<?php
+						wp_nav_menu(
+							array(
+								'theme_location' => 'footer',
+								'container'      => false,
+								'menu_class'     => 'wp-seo-footer-links',
+								'depth'          => 1,
+							)
+						);
+						?>
+					</nav>
+				<?php endif; ?>
+				<p class="wp-seo-footer-credit">
 					<?php
 					printf(
-						/* translators: %s: WordPress link. */
-						esc_html__( 'Powered by %s', 'flash-seo' ),
-						'<a href="' . esc_url( __( 'https://wordpress.org', 'flash-seo' ) ) . '">WordPress</a>'
+						/* translators: %s: Theme author link. */
+						esc_html__( 'Developed by %s', 'flash-seo' ),
+						'<a href="' . esc_url( 'https://github.com/arramuse-lab' ) . '" target="_blank" rel="noopener noreferrer">Komara</a>'
 					);
 					?>
 				</p>
-			<?php endif; ?>
+			</div>
 		</div>
 	</div>
 </footer>
