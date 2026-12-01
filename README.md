@@ -1,5 +1,6 @@
 # Flash SEO — WordPress Theme
 
+[![Live Preview](https://img.shields.io/badge/Live%20Preview-arramuse--lab.github.io-007aff?style=flat-square&logo=githubpages&logoColor=white)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%2B%20%7C%20Tested%207.1-21759b?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPLv2%20or%20later-007aff?style=flat-square)](LICENSE)
@@ -7,7 +8,9 @@
 
 **Flash SEO** is an ultra-fast, high-PageSpeed WordPress editorial theme engineered from scratch with **100% clean `wp-seo-*` semantic HTML5 markup** (zero `wp-block-*` bloat), crystal-clear **iOS-inspired Liquid Glass** aesthetics on a seamless background, full **WordPress Dashboard customisation**, **Lighthouse Agentic Browsing** readiness, and built-in **Technical SEO & Schema.org `@graph` JSON-LD**.
 
-![Flash SEO WordPress Theme Preview](screenshot.png)
+> **Interactive Live Preview:** https://arramuse-lab.github.io/FlashSEO-WorpressTheme/ — Try Liquid Glass, Default White, Flat Box, Midnight Glass, Right/Left/No Sidebar, Non-Border mode, Corner Radius, Glass Opacity, Blur & Accent Colours directly in your browser.
+
+[![Flash SEO WordPress Theme Preview](screenshot.png)](https://arramuse-lab.github.io/FlashSEO-WorpressTheme/)
 
 ---
 
