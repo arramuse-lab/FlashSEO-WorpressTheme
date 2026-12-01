@@ -3,7 +3,7 @@ Contributors: Komara
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,11 @@ Go to Appearance -> Menus, create a menu with Custom Links to your social profil
 Flash SEO does not collect, track, or transmit any personal user data, does not include telemetry or analytics scripts, and bundles all fonts (Manrope and Inter WOFF2) and icons locally with zero external third-party requests.
 
 == Changelog ==
+
+= 1.0.1 =
+* Improved keyboard focus management for mobile navigation, skip link, and admin preset tiles.
+* Added fallback titles and clickable dates for untitled posts, float clearing (`flow-root`), table styling, and mobile long-word overflow protection.
+* Prefixed all template loop variables, respected localized WordPress date formats, and added Privacy documentation.
 
 = 1.0.0 =
 * Initial release.
