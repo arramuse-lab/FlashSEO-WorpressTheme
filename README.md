@@ -144,4 +144,5 @@ FlashSEO-WorpressTheme/
 - **Theme Name:** Flash SEO
 - **Theme URI:** https://github.com/arramuse-lab/FlashSEO-WorpressTheme
 - **Author:** [Komara](https://github.com/arramuse-lab)
+- **Contributors:** Komara
 - **License:** [GNU General Public License v2 or later](https://www.gnu.org/licenses/gpl-2.0.html) — see [LICENSE](LICENSE) for full terms.
