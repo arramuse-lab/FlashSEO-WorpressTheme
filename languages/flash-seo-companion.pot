@@ -1,0 +1,130 @@
+# Copyright (C) 2026 Komara
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Flash SEO Companion 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: flash-seo-companion\n"
+
+#: flash-seo-companion.php:56
+msgid "Settings"
+msgstr ""
+
+#: includes/seo.php:208
+msgid "Explore articles filed under %1$s on %2$s."
+msgstr ""
+
+#: includes/seo.php:223
+msgid "Articles written by %1$s on %2$s."
+msgstr ""
+
+#: includes/seo.php:447
+msgid "Home"
+msgstr ""
+
+#: includes/seo.php:545
+msgid "Search: %s"
+msgstr ""
+
+#: includes/settings.php:47
+#: includes/settings.php:48
+msgid "Flash SEO Companion"
+msgstr ""
+
+#: includes/settings.php:126
+msgid "Flash SEO Companion Settings"
+msgstr ""
+
+#: includes/settings.php:128
+msgid "Configure Technical SEO, Schema.org @graph JSON-LD, WooCommerce MerchantReturnPolicy enrichment, Agentic Browsing (/llms.txt), and optional performance trimming."
+msgstr ""
+
+#: includes/settings.php:134
+msgid "Another dedicated SEO plugin (Yoast SEO, Rank Math, AIOSEO, SEOPress, or The SEO Framework) is currently active. Flash SEO Companion automatically yields all meta tags and Schema.org JSON-LD output to prevent duplicates."
+msgstr ""
+
+#: includes/settings.php:141
+msgid "Preview /llms.txt"
+msgstr ""
+
+#: includes/settings.php:145
+msgid "Open Theme Design Settings"
+msgstr ""
+
+#: includes/settings.php:154
+msgid "Technical SEO & Schema"
+msgstr ""
+
+#: includes/settings.php:158
+msgid "Enable built-in Meta Descriptions, Non-Singular Canonicals, wp_robots (noindex/follow on search & 404), Open Graph, Twitter Cards & Schema.org @graph"
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Serve dynamic /llms.txt Markdown endpoint for Agentic Browsing (yields to physical llms.txt)"
+msgstr ""
+
+#: includes/settings.php:168
+msgid "WooCommerce MerchantReturnPolicy"
+msgstr ""
+
+#: includes/settings.php:171
+msgid "Country Code (ISO 2-letter):"
+msgstr ""
+
+#: includes/settings.php:174
+msgid "Return Days:"
+msgstr ""
+
+#: includes/settings.php:178
+msgid "Return Fees"
+msgstr ""
+
+#: includes/settings.php:179
+msgid "Free Return"
+msgstr ""
+
+#: includes/settings.php:180
+msgid "Customer Pays Return Shipping"
+msgstr ""
+
+#: includes/settings.php:181
+msgid "Restocking Fees Apply"
+msgstr ""
+
+#: includes/settings.php:183
+msgid "Return Method"
+msgstr ""
+
+#: includes/settings.php:184
+msgid "Return by Mail"
+msgstr ""
+
+#: includes/settings.php:185
+msgid "Return in Store"
+msgstr ""
+
+#: includes/settings.php:186
+msgid "Return at Kiosk"
+msgstr ""
+
+#: includes/settings.php:190
+msgid "Return Policy Page URL (optional)"
+msgstr ""
+
+#: includes/settings.php:195
+msgid "Performance Trimming"
+msgstr ""
+
+#: includes/settings.php:199
+msgid "Remove WordPress emoji scripts and extra head links (wp_generator, rsd_link, shortlink)"
+msgstr ""
+
+#: includes/settings.php:204
+msgid "Unload unused core block CSS on non-singular views (index, archive, search, 404)"
+msgstr ""
+
+#: includes/settings.php:210
+msgid "Save Companion Settings"
+msgstr ""
